@@ -1,23 +1,25 @@
-# TÍTULO DO PROJETO
+# Pet Finder
 
-`CURSO`
+`ADS`
 
-`DISCIPLINA`
+`Projeto: Desenvolvimento de Aplicação Web Front-End`
 
-`SEMESTRE`
+`Segundo semestre`
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O Pet Finder é uma plataforma dedicada a conectar donos de animais de estimação que perderam seus pets a pessoas que os encontraram, facilitando o reencontro de forma rápida e eficiente. O aplicativo atende a donos de pets, cuidadores, abrigos e ONGs de proteção animal, permitindo que todos cadastrem informações detalhadas sobre os animais perdidos ou encontrados, incluindo fotos, descrições físicas, local e data do ocorrido, além de contatos diretos para comunicação imediata.
+
+Entre suas funcionalidades, destacam-se o cadastro completo de usuários e pets, filtros avançados por região, data, tipo de ocorrência, raça e porte, e um canal de contato rápido via ligação ou WhatsApp. Dessa forma, o Pet Finder proporciona um fluxo eficiente de informações, garantindo que cada caso seja tratado com agilidade, aumentando significativamente as chances de reunir pets e seus donos.
 
 ## Integrantes
 
-* Nome completo do aluno 1
+* Arthur C. Gusmão
 * Nome completo do aluno 2
 * Nome completo do aluno 3
 * Nome completo do aluno 4
 
 ## Orientador
 
-* Nome completo do professor
+* Neil Paiva Tizzo
 
 ## Instruções de Instalação, Execução e Acesso
 
