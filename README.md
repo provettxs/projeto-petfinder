@@ -2,9 +2,9 @@
 
 `ADS`
 
-`Projeto: Desenvolvimento de Aplicação Web Front-End`
+`Projeto: Desenvolvimento de uma Aplicação Interativa - Turma 08`
 
-`Segundo semestre`
+`Eixo 2 - Segundo semestre`
 
 O Pet Finder é uma plataforma dedicada a conectar donos de animais de estimação que perderam seus pets a pessoas que os encontraram, facilitando o reencontro de forma rápida e eficiente. O aplicativo atende a donos de pets, cuidadores, abrigos e ONGs de proteção animal, permitindo que todos cadastrem informações detalhadas sobre os animais perdidos ou encontrados, incluindo fotos, descrições físicas, local e data do ocorrido, além de contatos diretos para comunicação imediata.
 
