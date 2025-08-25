@@ -1,43 +1,33 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+A dificuldade em encontrar animais de estimação perdidos e a necessidade de um canal eficiente para registrar e compartilhar informações sobre pets encontrados é um desafio significativo para donos, cuidadores, abrigos e ONGs de proteção animal. Muitas vezes, a comunicação entre quem perdeu o animal e quem o encontrou é limitada a redes sociais ou grupos informais, o que reduz drasticamente as chances de um reencontro rápido e seguro.
 
-## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
+Uma boa comunicação entre a comunidade e os cuidadores de pets favorece o bem-estar animal e a segurança da população. Falhas nesse processo, como a ausência de um sistema centralizado e confiável para registro e compartilhamento de informações, dificultam a localização dos animais, causando angústia aos donos e sobrecarga a abrigos e organizações de proteção animal.
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Dessa forma, propõe-se a criação do projeto intitulado **Pet Finder**, cujo objetivo é integrar donos de pets, pessoas que encontram animais perdidos e instituições de proteção animal, criando um canal eficiente e seguro de comunicação.
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
+# Problema
 
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
+O problema que se apresenta é a falta de um sistema estruturado e confiável para que donos de pets possam registrar a perda de seus animais e para que pessoas que os encontram possam notificar de forma prática e rápida. A ausência desse canal centralizado dificulta o reencontro entre animais e seus donos, prejudica a comunicação entre abrigos e ONGs e reduz a efetividade das ações de proteção animal.
 
-## Objetivos
+# Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+O objetivo geral do projeto **Pet Finder** é o desenvolvimento de uma solução intuitiva, acessível e confiável que facilite o registro e a comunicação entre donos de pets, pessoas que encontram animais e instituições de proteção animal. A ferramenta também visa otimizar o processo de localização de animais perdidos e apoiar organizações e cidadãos na troca de informações de forma eficiente.
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+Como objetivos específicos, podemos destacar:
 
-## Justificativa
+- Criar uma plataforma acessível que simplifique o registro de pets perdidos e encontrados;
+- Implementar recursos de geolocalização e mapa com marcadores para visualização dos casos;
+- Oferecer filtros avançados para facilitar a busca por região, data, tipo de ocorrência, raça e porte;
+- Disponibilizar um canal de contato rápido via ligação ou WhatsApp;
+- Apoiar a comunicação entre cidadãos, abrigos e ONGs, fortalecendo a rede de proteção animal.
 
-Explique de forma clara a relevância da aplicação escolhida, justificando os objetivos específicos e os aspectos do software que serão aprofundados, e quantifique o impacto do problema com dados concretos (números, percentuais, indicadores) obtidos por bases oficiais ou outras fontes confiáveis, sempre citadas no padrão ABNT (no formato [Numérico] ou (AUTOR, ANO)).
+# Justificativa
 
-**Relacione o problema aos Objetivos de Desenvolvimento Sustentável (ODS), indicando quais ODS e subobjetivos são atendidos e descrevendo como o projeto contribui para cada um deles, garantindo coerência entre o impacto mensurado e as metas selecionadas.**
+A ausência de um canal centralizado para registro de pets perdidos e encontrados é um problema relevante, que afeta diretamente a eficiência do reencontro de animais com seus donos e a gestão das instituições de proteção animal. Em muitos casos, o uso de redes sociais ou grupos informais não garante a confiabilidade das informações e dificulta a visualização completa dos casos.
 
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
+Além disso, a falta de uma plataforma dedicada reduz a eficiência de abrigos e ONGs na triagem e atendimento de animais encontrados, aumentando o tempo de permanência dos pets longe de seus donos. Um sistema estruturado e acessível, com recursos de geolocalização e comunicação rápida, aumentaria significativamente as chances de reencontros e facilitaria a atuação das instituições de proteção animal.
 
-## Público-Alvo
+# Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações hierárquicas, etc.
-
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+O público-alvo do projeto **Pet Finder** inclui donos de pets que perderam seus animais, pessoas que encontram animais perdidos, cuidadores, abrigos e ONGs de proteção animal. A plataforma visa criar um canal confiável, eficiente e acessível que facilite o registro, a comunicação e o reencontro de animais, fortalecendo a rede de proteção e cuidado com os pets.
