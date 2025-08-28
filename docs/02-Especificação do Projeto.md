@@ -43,31 +43,23 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID    | Descrição do Requisito  | Prioridade |
 |------|-----------------------------------------|----|
-|RF-001| A aplicação deve permitir que o usuário avalie uma agência de intercâmbio com base na sua experiência| ALTA | 
-|RF-002| A aplicação deve permitir que o usuário inclua comentários ao fazer uma avaliação de uma agência de intercâmbio    | ALTA |
-|RF-003| A aplicação deve permitir que o usuário consulte todas as agências de intercâmbio cadastradas ordenando-as com base em suas notas | ALTA |
+|RF-001| O sistema deve permitir o cadastro de usuários (dono, quem encontrou, ONG).| ALTA | 
+|RF-002| O sistema deve permitir registrar um animal perdido com dados: foto, espécie, raça, porte, cor, última localização.| ALTA |
+|RF-003| O sistema deve exibir um mapa interativo com marcadores de animais perdidos e encontrados.| ALTA |
+|RF-004| O sistema deve permitir filtrar registros por: região, data, espécie, raça, porte e status (encontrado/perdido).| MÉDIA |
+|RF-005| O sistema deve integrar API de geolocalização para preenchimento automático de endereço e coordenadas.| MÉDIA |
+|RF-006| O sistema deve oferecer opção de contato rápido via WhatsApp ou ligação telefônica a partir do registro.| ALTA |
+|RF-007| O sistema deve enviar notificações por e-mail para usuários com registros compatíveis.| BAIXA |
+|RF-008| O sistema deve permitir marcar um registro como “resolvido” (animal encontrado ou devolvido).| MÉDIA |
+|RF-009| O sistema deve permitir registrar um animal encontrado com os mesmos dados de perdido.| ALTA |
 
 ### Requisitos não Funcionais
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| A aplicação deve ser responsiva | MÉDIA | 
-|RNF-002| A aplicação deve processar requisições do usuário em no máximo 3s |  BAIXA | 
-
-Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
-
-- [Requisitos Funcionais
- (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
- correspondem a uma funcionalidade que deve estar presente na
-  plataforma (ex: cadastro de usuário).
-- [Requisitos Não Funcionais
-  (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
-  correspondem a uma característica técnica, seja de usabilidade,
-  desempenho, confiabilidade, segurança ou outro (ex: suporte a
-  dispositivos iOS e Android).
-Lembre-se que cada requisito deve corresponder à uma e somente uma
-característica alvo da sua solução. Além disso, certifique-se de que
-todos os aspectos capturados nas Histórias de Usuário foram cobertos.
+|RNF-001| O sistema deve ser responsivo e funcionar em dispositivos móveis e desktop. | ALTA | 
+|RNF-002| A interface deve ser simples, intuitiva e acessível. |  ALTA | 
+|RNF-003| O código deve ser versionado no GitHub e documentado. |  MÉDIA | 
 
 ## Restrições
 
@@ -75,15 +67,9 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 |ID| Restrição                                             |
 |--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
-
-
-Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
-
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+|01| O projeto deve ser desenvolvido como atividade acadêmica, com prazo definido pelo calendário letivo. |
+|02| O foco do desenvolvimento deve ser no back-end, com front-end minimalista. |
+|03| O sistema deve usar APIs gratuitas ou de baixo custo para geolocalização e outros serviços. |
 
 ## Diagrama de Casos de Uso
 
