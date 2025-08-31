@@ -13,9 +13,11 @@ Entre suas funcionalidades, destacam-se o cadastro completo de usuários e pets,
 ## Integrantes
 
 * Arthur C. Gusmão
-* Nome completo do aluno 2
-* Nome completo do aluno 3
-* Nome completo do aluno 4
+* Enzo Moreira Provetti
+* Gabriel Domingues Monteiro
+* Leandro Amélio da Silva
+* Lucas Puerta Ferreira
+* Paulo Cezar Paz Rocha
 
 ## Orientador
 
