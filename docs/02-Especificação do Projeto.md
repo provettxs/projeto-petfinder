@@ -75,3 +75,7 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/diagrama.png">
 
+## Vídeo De Apresentação
+### Problema e Solução Proposta
+
+https://github.com/user-attachments/assets/1fe83f53-8472-4e18-aa68-01ecfbcc0c05
