@@ -48,10 +48,11 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 |RF-003| O sistema deve exibir um mapa interativo com marcadores de animais perdidos e encontrados.| ALTA |
 |RF-004| O sistema deve permitir filtrar registros por: região, data, espécie, raça, porte e status (encontrado/perdido).| MÉDIA |
 |RF-005| O sistema deve integrar API de geolocalização para preenchimento automático de endereço e coordenadas.| MÉDIA |
-|RF-006| O sistema deve oferecer opção de contato rápido via WhatsApp ou ligação telefônica a partir do registro.| ALTA |
-|RF-007| O sistema deve enviar notificações por e-mail para usuários com registros compatíveis.| BAIXA |
+|RF-006| O sistema deve oferecer opção de contato rápido via WhatsApp ou ligação telefônica a partir do registro.| BAIXA |
+|RF-007| O sistema deve enviar notificações por e-mail para usuários com registros compatíveis.| ALTA |
 |RF-008| O sistema deve permitir marcar um registro como “resolvido” (animal encontrado ou devolvido).| MÉDIA |
 |RF-009| O sistema deve permitir registrar um animal encontrado com os mesmos dados de perdido.| ALTA |
+|RF-010| O sistema deve permitir o gerenciamento de perfis de usuários (personalizar perfil, excluir perfil, entre outros).| ALTA |
 
 ### Requisitos não Funcionais
 
