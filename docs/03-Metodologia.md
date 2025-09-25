@@ -61,14 +61,14 @@ Coloque  informações sobre detalhes da implementação do Scrum seguido pelo g
 As ferramentas empregadas no projeto são:
 
 - Editor de código: Visual Studio Code.
-- Ferramentas de comunicação: microsoft teams e whattsapp.
+- Ferramentas de comunicação: microsoft teams, planner e whattsapp.
 - Ferramentas de desenho de tela: Figma.
 
 Editor de código: Visual Studio Code
 O Visual Studio Code foi escolhido por ser um editor de código leve, com suporte a diversas linguagens de programação e uma ampla variedade de extensões que facilitam o desenvolvimento. Além disso, sua interface intuitiva e recursos como controle de versão integrado e depuração tornam o ambiente de trabalho mais produtivo.
 
-Ferramentas de comunicação: Microsoft Teams e WhatsApp
-O Microsoft Teams foi utilizado para reuniões, organização de tarefas e comunicação com a equipe em um ambiente corporativo, enquanto o WhatsApp foi útil para trocas rápidas de mensagens, principalmente em situações que exigiam agilidade e respostas imediatas fora do ambiente formal.
+Ferramentas de comunicação: Microsoft Teams, planner e WhatsApp
+O Microsoft Teams foi utilizado para reuniões, organização de tarefas e comunicação com a equipe em um ambiente corporativo, enquanto o planner foi utilizado para gerenciamento de tarefas, resolvemos usa-lo por sua facilidade no uso e porque ja está implementado no teams então facilita o uso o WhatsApp foi útil para trocas rápidas de mensagens, principalmente em situações que exigiam agilidade e respostas imediatas fora do ambiente formal.
 
 Ferramenta de desenho de telas: Figma
 O Figma foi escolhido por ser uma ferramenta online colaborativa que permite a criação e o compartilhamento de protótipos de telas de forma rápida e eficiente. Sua interface amigável e recursos de design facilitam o desenvolvimento de interfaces responsivas e bem estruturadas.
