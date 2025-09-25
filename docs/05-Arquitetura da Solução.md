@@ -6,12 +6,13 @@ Definição de como o software é estruturado em termos dos componentes que faze
 
 ## Diagrama de Classes
 
-<img width="1327" height="779" alt="Captura de tela 2025-09-19 202357" src="https://github.com/user-attachments/assets/0b3e857d-6159-41ac-b659-1a84988a4c50" />
+<img width="1331" height="801" alt="Captura de tela 2025-09-23 213324" src="https://github.com/user-attachments/assets/fbb7625f-8bb0-46aa-98b4-656a112e519a" />
 
 
 ## Modelo ER (Projeto Conceitual)
 
-<img width="837" height="788" alt="Captura de tela 2025-09-20 231321" src="https://github.com/user-attachments/assets/a684017f-aecf-4708-9049-c3cee212251f" />
+<img width="836" height="801" alt="Captura de tela 2025-09-24 225435" src="https://github.com/user-attachments/assets/b67b681b-3649-42e7-90a4-cee307045f90" />
+
 
 
 ## Projeto da Base de Dados
