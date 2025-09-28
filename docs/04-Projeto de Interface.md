@@ -33,12 +33,16 @@ Esse diagrama não depende do layout das telas, mas sim do **fluxo de interaçã
 
 ## Wireframes
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+<img width="785" height="568" alt="Screenshot 2025-09-28 at 12 20 16" src="https://github.com/user-attachments/assets/5fdec408-08f4-484d-af1a-465860d922cb" />
 
-Os wireframes são protótipos utilizados no design de interfaces para representar a estrutura de um site e o relacionamento entre suas páginas. Eles funcionam como ilustrações do layout e da disposição dos elementos essenciais da interface.
-
-Nesta seção, é FUNDAMENTAL indicar, para cada tela/wireframe proposto, quais requisitos do projeto estão sendo contemplados por aquela tela.
+ <img width="785" height="560" alt="Screenshot 2025-09-28 at 12 21 16" src="https://github.com/user-attachments/assets/24f6e7b1-fd8d-4078-8c4a-b3639229a521" />
  
+<img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 34" src="https://github.com/user-attachments/assets/d2477ffc-4876-4aae-8413-2327d7a6074d" />
+
+<img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 46" src="https://github.com/user-attachments/assets/7e6cd949-fd36-40bd-bc2b-d500a6ac3b14" />
+
+<img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 59" src="https://github.com/user-attachments/assets/5f50143e-da5b-4f5e-ba94-758f42db7011" />
+
 > **Links Úteis**:
 > - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
 > - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
