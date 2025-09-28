@@ -35,23 +35,13 @@ Esse diagrama não depende do layout das telas, mas sim do **fluxo de interaçã
 
 <img width="785" height="568" alt="Screenshot 2025-09-28 at 12 20 16" src="https://github.com/user-attachments/assets/5fdec408-08f4-484d-af1a-465860d922cb" />
 
- <img width="785" height="560" alt="Screenshot 2025-09-28 at 12 21 16" src="https://github.com/user-attachments/assets/24f6e7b1-fd8d-4078-8c4a-b3639229a521" />
+<img width="785" height="560" alt="Screenshot 2025-09-28 at 12 21 16" src="https://github.com/user-attachments/assets/24f6e7b1-fd8d-4078-8c4a-b3639229a521" />
  
 <img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 34" src="https://github.com/user-attachments/assets/d2477ffc-4876-4aae-8413-2327d7a6074d" />
 
-<img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 46" src="https://github.com/user-attachments/assets/7e6cd949-fd36-40bd-bc2b-d500a6ac3b14" />
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/wireframe2.png"
+     alt="Wireframe2"
+     width="785"
+     height="568">
 
 <img width="785" height="560" alt="Screenshot 2025-09-28 at 12 20 59" src="https://github.com/user-attachments/assets/5f50143e-da5b-4f5e-ba94-758f42db7011" />
-
-
-> * linke projeto figma*
-> - https://www.figma.com/design/ny9LxQgQCQtE3d5tlE7sXT/Pet-Finder?node-id=0-1&p=f&t=voN479T33sSm28vI-0
-> - 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [Axure](https://www.axure.com/edu) (Licença Educacional)
-> - [InvisionApp](https://www.invisionapp.com/) (Licença Educacional)
