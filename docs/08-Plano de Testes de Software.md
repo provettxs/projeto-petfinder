@@ -2,30 +2,58 @@
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>
 
-Apresente os cenários de testes utilizados na realização dos testes da sua aplicação. Escolha cenários de testes que demonstrem os requisitos sendo satisfeitos.
+---
 
-Não deixe de enumerar os casos de teste de forma sequencial e de garantir que o(s) requisito(s) associado(s) a cada um deles está(ão) correto(s) - de acordo com o que foi definido na seção "2 - Especificação do Projeto". 
-
-Por exemplo:
- 
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
+| **Caso de Teste** 	| **CT01 – Cadastrar usuário** |
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
+| Requisito Associado | RF-001 - O sistema deve permitir o cadastro de usuários (dono, quem encontrou, ONG). |
 | Objetivo do Teste 	| Verificar se o usuário consegue se cadastrar na aplicação. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar em "Criar conta" <br> - Preencher os campos obrigatórios (e-mail, nome, sobrenome, celular, CPF, senha, confirmação de senha) <br> - Aceitar os termos de uso <br> - Clicar em "Registrar" |
-|Critério de Êxito | - O cadastro foi realizado com sucesso. |
-|  	|  	|
-| Caso de Teste 	| CT02 – Efetuar login	|
-|Requisito Associado | RF-00Y	- A aplicação deve possuir opção de fazer login, sendo o login o endereço de e-mail. |
-| Objetivo do Teste 	| Verificar se o usuário consegue realizar login. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar no botão "Entrar" <br> - Preencher o campo de e-mail <br> - Preencher o campo da senha <br> - Clicar em "Login" |
-|Critério de Êxito | - O login foi realizado com sucesso. |
+| Passos 	| - Acessar o navegador <br> - Informar o endereço da aplicação <br> - Clicar em "Criar conta" <br> - Preencher os campos obrigatórios (nome, e-mail, senha) <br> - Clicar em "Registrar" |
+| Critério de Êxito | - O cadastro foi realizado com sucesso e o usuário é redirecionado para a página inicial autenticado. |
 
- 
-> **Links Úteis**:
-> - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Práticas e Técnicas de Testes Ágeis](http://assiste.serpro.gov.br/serproagil/Apresenta/slides.pdf)
-> -  [Teste de Software: Conceitos e tipos de testes](https://blog.onedaytesting.com.br/teste-de-software/)
-> - [Criação e Geração de Planos de Teste de Software](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
-> - [UX Tools](https://uxdesign.cc/ux-user-research-and-user-testing-tools-2d339d379dc7)
+---
+
+| **Caso de Teste** 	| **CT02 – Registrar animal perdido** |
+|:---:	|:---:	|
+| Requisito Associado | RF-002 - O sistema deve permitir registrar um animal perdido com dados: foto, espécie, raça, porte, cor, última localização. |
+| Objetivo do Teste 	| Validar se o usuário consegue cadastrar um animal perdido de forma completa. |
+| Passos 	| - Acessar o sistema autenticado <br> - Selecionar "Registrar pet perdido" <br> - Preencher todos os campos obrigatórios (foto, espécie, raça, porte, cor, localização) <br> - Confirmar registro |
+| Critério de Êxito | - O registro é salvo e exibido corretamente no mapa interativo. |
+
+---
+
+| **Caso de Teste** 	| **CT03 – Registrar animal encontrado** |
+|:---:	|:---:	|
+| Requisito Associado | RF-009 - O sistema deve permitir registrar um animal encontrado com os mesmos dados de perdido. |
+| Objetivo do Teste 	| Verificar se o usuário consegue cadastrar um animal encontrado com sucesso. |
+| Passos 	| - Acessar o sistema autenticado <br> - Selecionar "Registrar pet encontrado" <br> - Preencher os dados obrigatórios (foto, espécie, porte, cor, localização automática via geolocalização) <br> - Confirmar registro |
+| Critério de Êxito | - O registro é exibido no mapa com a localização correta. |
+
+---
+
+| **Caso de Teste** 	| **CT04 – Buscar animal no mapa com filtros** |
+|:---:	|:---:	|
+| Requisito Associado | RF-003 - Exibir mapa interativo com marcadores de animais perdidos e encontrados. <br> RF-004 - Permitir filtrar registros por: região, data, espécie, porte e status. |
+| Objetivo do Teste 	| Validar se o usuário consegue realizar buscas e aplicar filtros no mapa. |
+| Passos 	| - Acessar a tela de mapa <br> - Aplicar filtro de espécie "Cachorro" <br> - Aplicar filtro de região <br> - Verificar resultados no mapa |
+| Critério de Êxito | - O mapa retorna apenas registros que atendem aos filtros aplicados. |
+
+---
+
+| **Caso de Teste** 	| **CT05 – Contatar responsável pelo registro** |
+|:---:	|:---:	|
+| Requisito Associado | RF-006 - O sistema deve oferecer opção de contato rápido mensagem interna ou envio de e-mail. |
+| Objetivo do Teste 	| Verificar se o usuário consegue entrar em contato com o responsável por um registro. |
+| Passos 	| - Selecionar um registro de pet no mapa <br> - Clicar na opção "Entrar em contato" <br> - Enviar mensagem <br> - Confirmar abertura do aplicativo com a mensagem pré-preenchida |
+| Critério de Êxito | - A mensagem é enviada e salva e o recebidor deve ser notificado. |
+
+---
+
+| **Caso de Teste** 	| **CT06 – Marcar registro como resolvido** |
+|:---:	|:---:	|
+| Requisito Associado | RF-008 - O sistema deve permitir marcar um registro como “resolvido”. |
+| Objetivo do Teste 	| Avaliar se o usuário consegue atualizar o status de um registro quando o animal foi reencontrado. |
+| Passos 	| - Acessar o perfil do usuário <br> - Localizar registro ativo <br> - Selecionar "Marcar como resolvido" <br> - Confirmar alteração |
+| Critério de Êxito | - O registro não aparece mais como ativo nas buscas. |
+
+---
