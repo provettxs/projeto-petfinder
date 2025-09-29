@@ -70,7 +70,7 @@ Deve incluir:
 - Feedback qualitativo
   
 A partir disso, organize os resultados e identifique padrões:
-- Principais dificuldades enfrentadas pelos usuários.
+- Principais dificuldades enfrentadas pelos usuários. 
 - Quais tarefas foram concluídas sem problemas e quais apresentaram falhas.
 - Sugestões de melhorias para interface, navegação e acessibilidade.
 
