@@ -55,7 +55,7 @@ A equipe distribuiu as atividades do projeto Pet Finder de forma colaborativa, s
 
 **Gabriel** – Participação nos Wireframes Interativos, contribuindo com a parte visual no Photoshop.
 
-**Paulo** – Apoio na elaboração dos Wireframes Interativos e criação do projeto com Gerenciamento em Bakclog e Plano de Sprints.
+**Paulo** – Apoio na elaboração dos Wireframes Interativos e criação do projeto com Gerenciamento em Backlog e Plano de Sprints.
 
 ### Processo
 
