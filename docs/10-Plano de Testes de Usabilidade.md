@@ -1,71 +1,117 @@
 # Plano de Testes de Usabilidade
 
-Os testes de usabilidade permitem avaliar a qualidade da interface com o usuário da aplicação interativa.
-
-Um plano de teste de usabilidade deverá conter: 
+Os testes de usabilidade têm como objetivo avaliar a qualidade da interface da aplicação **Pet Finder**, garantindo que os usuários consigam utilizar o sistema de maneira simples, eficiente e satisfatória.
 
 ## Definição do(s) objetivo(s)
 
-Antes de iniciar os testes, é essencial definir o que se deseja avaliar na usabilidade do sistema. 
-Alguns exemplos de objetivos são:
-- Verificar se os usuários conseguem concluir tarefas essenciais sem dificuldades.
-- Identificar barreiras na navegação e interação com o sistema.
-- Avaliar a eficiência e a satisfação do usuário ao utilizar a interface.
-- Testar a acessibilidade para diferentes perfis de usuários.
+O plano de testes visa:
+- **Avaliar a facilidade de uso da plataforma**, verificando se os usuários conseguem registrar e localizar animais perdidos ou encontrados sem dificuldades.
+- **Identificar barreiras na navegação e interação**, como botões pouco intuitivos ou formulários confusos.
+- **Mensurar eficiência e satisfação**, analisando o tempo para realizar tarefas e a percepção de clareza da interface.
+- **Testar acessibilidade**, considerando diferentes perfis de usuários, incluindo pessoas com pouca familiaridade com tecnologia
 
 ## Seleção dos participantes
 
-Para garantir que o teste reflita o uso real do sistema, escolha participantes representativos do público-alvo.
+**Público-alvo:**
+- Donos de pets que já perderam ou podem perder um animal.
+- Pessoas que costumam ajudar a resgatar animais de rua.
+- Representantes de ONGs e abrigos.
 
-**Critérios para selecionar participantes:**
-- Perfis variados (experientes e iniciantes no sistema).
-- Diferentes níveis de familiaridade com tecnologia.
-- Pessoas com necessidades especiais (se aplicável).
+**Critérios de Seleção:**
+- Diversidade de idade (jovens, adultos e idosos).
+- Diferentes níveis de experiência com tecnologia (iniciante, intermediário, avançado).
+- Pessoas com necessidades especiais, como deficiência visual ou motora (se possível).
 
-**Quantidade recomendada:**
-Mínimo: 5 participantes.
-Ideal: Entre 8 e 12 para maior diversidade.
+**Quantidade Recomendada:**
+- Mínimo de 5 participantes.
+- Ideal entre 8 e 12, para abranger perfis variados.
 
 ## Definição de cenários de teste
 
-Os cenários representam tarefas reais que os usuários executam no sistema. Neste projeto, cada grupo deverá definir, no mínimo, **CINCO cenários para a aplicação** e cada cenário deve incluir:
+Abaixo, cinco cenários principais para o Pet Finder:
 
-- Objetivo: O que será avaliado.
-- Contexto: A situação que leva o usuário a interagir com o sistema.
-- Tarefa: A ação que o usuário deve realizar.
-- Critério de sucesso: Como determinar se a tarefa foi concluída corretamente.
+**- Cenário 1 – Registro de Animal Perdido**
 
-**Exemplo: Cenário 1**
+**Objetivo:** Avaliar a facilidade em registrar um pet perdido.
 
-**Objetivo:** Avaliar a facilidade e eficiência do usuário em pesquisar, adicionar um produto ao carrinho e finalizar a compra sem dificuldades.
-
-**Contexto:** O usuário deseja comprar um notebook para uso pessoal. Para isso, ele deverá entrar no site www.compras.com.br para buscar opções disponíveis, comparar preços, adicionar o produto ao carrinho e finalizar a compra com pagamento via cartão de crédito.
+**Contexto:** O usuário perdeu seu cachorro e precisa criar um registro detalhado.
 
 **Tarefa(s):** 
-- Acessar o site e localizar a barra de pesquisa.
-- Pesquisar por "notebook" e utilizar os filtros para refinar a busca (exemplo: marca, preço, processador).
-- Escolher um dos notebooks listados e acessar a página do produto.
-- Adicionar o produto ao carrinho.
-- Finalizar a compra, preenchendo os dados de pagamento e endereço de entrega.
-- Confirmar a transação e verificar a tela de pedido concluído.
+- Acessar a página de login e entrar com sua conta.
+- Clicar em “Registrar Animal Perdido”.
+- Preencher informações (nome do animal, raça, cor, local e data da perda, foto).
+- Publicar o registro.
 
-**Critério(s) de Sucesso(s):**
-- O usuário consegue encontrar e filtrar os produtos sem dificuldades.
-- O produto é adicionado ao carrinho corretamente.
-- O usuário consegue preencher as informações de pagamento e entrega sem erros.
-- A compra é finalizada com sucesso, e o usuário visualiza a confirmação do pedido.
-- Todo o processo ocorre em menos de 5 minutos, sem necessidade de assistência.
+**Critério(s) de Sucesso(s):** O usuário conclui o registro em até 5 minutos sem auxílio e confirma que os dados foram salvos.
+
+**- Cenário 2 – Consulta de Animais Encontrados**
+
+**Objetivo:** Verificar a eficiência da busca e dos filtros.
+
+**Contexto:** Um usuário deseja verificar se seu gato perdido já foi encontrado por outra pessoa.
+
+**Tarefa(s):** 
+- Acessar a área de busca.
+- Usar filtros de região, data e tipo de animal.
+- Visualizar os resultados no mapa interativo e na lista.
+
+**Critério(s) de Sucesso(s):** O usuário encontra registros compatíveis em até 3 minutos, sem confusão nos filtros.
+
+**- Cenário 3 – Contato com Quem Encontrou o Pet**
+
+**Objetivo:** Avaliar a clareza do processo de comunicação entre usuários.
+
+**Contexto:** O usuário encontrou um registro que corresponde ao seu animal.
+
+**Tarefa(s):** 
+- Selecionar o registro.
+- Usar o botão de “Contato Rápido” (WhatsApp ou ligação).
+- Enviar mensagem detalhando informações do animal.
+
+**Critério(s) de Sucesso(s):** O usuário inicia a conversa em até 2 minutos, sem dificuldades em localizar o botão.
+
+**- Cenário 4 – Marcar Caso como Resolvido**
+
+**Objetivo:** Testar a finalização de casos.
+
+**Contexto:** O dono reencontrou seu pet e deseja atualizar o status do registro.
+
+**Tarefa(s):** 
+- Entrar em “Meus Registros”.
+- Selecionar o registro correspondente.
+- Marcar como “Resolvido”.
+
+**Critério(s) de Sucesso(s):** O status muda para “Resolvido” e o registro permanece visível como histórico.
+
+**- Cenário 5 – Cadastro Inicial de Usuário**
+
+**Objetivo:** Verificar a simplicidade no processo de cadastro.
+
+**Contexto:** Uma nova ONG deseja criar conta para divulgar animais encontrados.
+
+**Tarefa(s):** 
+- Acessar a página de cadastro.
+- Preencher dados de login, senha e informações de contato.
+- Confirmar e acessar o painel principal.
+
+**Critério(s) de Sucesso(s):** O cadastro é finalizado em até 3 minutos e o login ocorre sem erros.
 
 ## Métodos de coleta de dados
 
-Os dados coletados devem ajudar a entender a experiência dos usuários e os dados podem ser coletados por observação direta incluindo métricas quantitativas (quantidade de cliques, número de erros, tempo gasto para cada tarefa etc.), métricas qualitativas (dificuldades, comentários etc.) e questionários pós-teste (A interface foi fácil de entender? Você encontrou dificuldades em alguma etapa? O que poderia ser melhorado?)
+Durante cada teste, serão registrados:
 
-Para cada voluntário do teste, é fundamental coletar e apresentar todos os dados/métricas previamente definidos, mas não se esqueça: atendendo à LGPD (Lei Geral de Proteção de Dados), nenhum dado sensível, que permita identificar o voluntário, deverá ser apresentado).
+**Métricas Quantitativas:**
+- Tempo de execução de cada tarefa.
+- Número de cliques.
+- Taxa de erros ou necessidade de ajuda.
 
-As referências abaixo irão auxiliá-lo na geração do artefato "Plano de Testes de Usabilidade".
+**Métricas Qualitativas:**
+- Dificuldades relatadas espontaneamente.
+- Comentários sobre clareza, estética e organização da interface.
 
-> **Links Úteis**:
-> - [Teste De Usabilidade: O Que É e Como Fazer Passo a Passo (neilpatel.com)](https://neilpatel.com/br/blog/teste-de-usabilidade/)
-> - [Teste de usabilidade: tudo o que você precisa saber! | by Jon Vieira | Aela.io | Medium](https://medium.com/aela/teste-de-usabilidade-o-que-voc%C3%AA-precisa-saber-39a36343d9a6/)
-> - [Planejando testes de usabilidade: o que (e o que não) fazer | iMasters](https://imasters.com.br/design-ux/planejando-testes-de-usabilidade-o-que-e-o-que-nao-fazer/)
-> - [Ferramentas de Testes de Usabilidade](https://www.usability.gov/how-to-and-tools/resources/templates.html)
+**Questionário Pós-Teste:**
+- “A interface foi fácil de entender?”
+- “Você encontrou dificuldades em alguma etapa?”
+- “O que poderia ser melhorado?”
+
+Todos os dados serão anonimizados para atender à **LGPD**, evitando coleta de informações pessoais ou sensíveis dos participantes.
