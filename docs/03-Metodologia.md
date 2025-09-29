@@ -47,15 +47,15 @@ A equipe distribuiu as atividades do projeto Pet Finder de forma colaborativa, s
 
 **Leandro** – Responsável pela modelagem de dados, elaborando o Diagrama de Classes, o Modelo Entidade-Relacionamento (MER) e o Projeto da Base de Dados.
 
-**Arthur** – Desenvolvimento dos Wireframes Interativos, definindo a estrutura visual e a experiência do usuário.
+**Arthur** – Desenvolvimento dos Wireframes Interativos e criação do Plano de Testes de Software.
 
 **Lucas** – Colaboração no desenvolvimento dos Wireframes Interativos, auxiliando no design e na navegação das telas.
 
-**Enzo** – Criação do Diagrama de Fluxo e atualizações da documentação no repositório GitHub.
+**Enzo** – Criação do Diagrama de Fluxo e do Plano de Testes de Usabilidade.
 
 **Gabriel** – Participação nos Wireframes Interativos, contribuindo com a parte visual no Photoshop.
 
-**Paulo** – Apoio na elaboração dos Wireframes Interativos e nas atualizações dos documentos do GitHub.
+**Paulo** – Apoio na elaboração dos Wireframes Interativos e criação do projeto com Gerenciamento em Bakclog e Plano de Sprints.
 
 ### Processo
 
