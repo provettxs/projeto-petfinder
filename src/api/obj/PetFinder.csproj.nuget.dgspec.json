@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/arthurgusmao/Desktop/Developer/pmv-ads-2025-2-e2-proj-int-t8-petfinder/src/api/PetFinder.csproj": {}
+  },
+  "projects": {
+    "/Users/arthurgusmao/Desktop/Developer/pmv-ads-2025-2-e2-proj-int-t8-petfinder/src/api/PetFinder.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/arthurgusmao/Desktop/Developer/pmv-ads-2025-2-e2-proj-int-t8-petfinder/src/api/PetFinder.csproj",
+        "projectName": "PetFinder",
+        "projectPath": "/Users/arthurgusmao/Desktop/Developer/pmv-ads-2025-2-e2-proj-int-t8-petfinder/src/api/PetFinder.csproj",
+        "packagesPath": "/Users/arthurgusmao/.nuget/packages/",
+        "outputPath": "/Users/arthurgusmao/Desktop/Developer/pmv-ads-2025-2-e2-proj-int-t8-petfinder/src/api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/arthurgusmao/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.InMemory": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[6.5.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.201/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}
