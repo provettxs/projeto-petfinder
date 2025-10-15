@@ -15,7 +15,6 @@ namespace PetFinder.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Configure User entity
             modelBuilder.Entity<User>(entity =>
             {
                 entity.HasKey(e => e.Id);
@@ -26,7 +25,6 @@ namespace PetFinder.Data
                 entity.Property(e => e.Type).IsRequired();
                 entity.Property(e => e.CreatedAt).IsRequired();
 
-                // Create unique index on email
                 entity.HasIndex(e => e.Email).IsUnique();
             });
         }

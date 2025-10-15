@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetFinder")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9cf0d372f1154743709991f05d7267d6cb9e5b22")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+14616dafc7be9b6bc87343d39b8b33609e9a34d5")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetFinder")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetFinder")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
