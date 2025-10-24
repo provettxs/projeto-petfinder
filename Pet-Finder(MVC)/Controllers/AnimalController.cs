@@ -1,0 +1,166 @@
+﻿using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+using petfinder.Models;
+
+namespace petfinder.Controllers
+{
+    public class AnimalController(AppDbContext context) : Controller
+    {
+        private readonly AppDbContext _context = context;
+
+
+        public async Task<IActionResult> Index()
+        {
+            var animais = _context.Animais.Include(a => a.Usuario);
+            return View(await animais.ToListAsync());
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var animal = await _context.Animais
+                .Include(a => a.Usuario)
+                .FirstOrDefaultAsync(a => a.Id == id);
+
+            if (animal == null) return NotFound();
+
+            return View(animal);
+        }
+
+        public IActionResult Create()
+        {
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email");
+            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal));
+            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal));
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Animal animal)
+        {
+            if (ModelState.IsValid)
+            {
+                await ProcessarUploadImagem(animal);
+
+                _context.Add(animal);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
+            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal));
+            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal));
+
+            return View(animal);
+        }
+
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var animal = await _context.Animais.FindAsync(id);
+            if (animal == null) return NotFound();
+
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
+            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal))
+                                .Cast<TipoAnimal>()
+                                .Select(t => new SelectListItem { Value = t.ToString(), Text = t.ToString() })
+                                .ToList();
+            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal))
+                                 .Cast<PorteAnimal>()
+                                 .Select(p => new SelectListItem { Value = p.ToString(), Text = p.ToString() })
+                                 .ToList();
+
+            return View(animal);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, Animal animal)
+        {
+            if (id != animal.Id) return NotFound();
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    await ProcessarUploadImagem(animal);
+
+                    _context.Update(animal);
+                    await _context.SaveChangesAsync();
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!AnimalExists(animal.Id)) return NotFound();
+                    throw;
+                }
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
+            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal))
+                                .Cast<TipoAnimal>()
+                                .Select(t => new SelectListItem { Value = t.ToString(), Text = t.ToString() })
+                                .ToList();
+            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal))
+                                 .Cast<PorteAnimal>()
+                                 .Select(p => new SelectListItem { Value = p.ToString(), Text = p.ToString() })
+                                 .ToList();
+
+            return View(animal);
+        }
+
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var animal = await _context.Animais
+                .Include(a => a.Usuario)
+                .FirstOrDefaultAsync(a => a.Id == id);
+
+            if (animal == null) return NotFound();
+
+            return View(animal);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var animal = await _context.Animais.FindAsync(id);
+            if (animal != null)
+            {
+                _context.Animais.Remove(animal);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool AnimalExists(int id) => _context.Animais.Any(e => e.Id == id);
+
+        private static async Task ProcessarUploadImagem(Animal animal)
+        {
+            if (animal.ImagemUpload != null && animal.ImagemUpload.Length > 0)
+            {
+                var pasta = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "imagens", "animais");
+                if (!Directory.Exists(pasta)) Directory.CreateDirectory(pasta);
+
+                var nomeArquivo = Guid.NewGuid() + Path.GetExtension(animal.ImagemUpload.FileName);
+                var caminhoCompleto = Path.Combine(pasta, nomeArquivo);
+
+                using var stream = new FileStream(caminhoCompleto, FileMode.Create);
+                await animal.ImagemUpload.CopyToAsync(stream);
+
+                animal.Foto = $"imagens/animais/{nomeArquivo}";
+            }
+        }
+    }
+}
