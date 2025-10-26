@@ -26,7 +26,7 @@ Entre suas funcionalidades, destacam-se o cadastro completo de usuários e pets,
 ## Instruções de Instalação, Execução e Acesso
 
 **Acesso rápido (produção)**
-* URL da aplicação: petfinder-aghufbghe0gkexf8.canadaeast-01.azurewebsites.net
+* URL da aplicação: https://petfinder-aghufbghe0gkexf8.canadaeast-01.azurewebsites.net/
 * Status: online / instável / em manutenção (atualize conforme o caso)
 * Ambiente: produção / homologação
 
