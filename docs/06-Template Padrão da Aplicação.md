@@ -9,7 +9,7 @@ As páginas terão como elementos padrão o cabeçalho e rodapé, além dos elem
 <li>Botões e elementos interativos: Estilo padronizado com cantos arredondados, cores de destaque e animações suaves ao passar o cursor.</li>  
 </ul>
 
-Para a criação do logotipo do site, foi utilizada a cor verde visando comunicar com as cuidado e respeito com os PETS e seus donos.
+Para a criação do logotipo do site, foi utilizada a cor verde visando comunicar o cuidado e respeito com os PETS e seus donos.
 
 <figure> 
   <figcaption> Figura 1 - Logotipo da aplicação web PETFINDER
