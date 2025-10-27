@@ -5,9 +5,9 @@ O layout padrão do site foi desenvolvido utilizando as linguagens HTML e CSS, e
 As páginas terão como elementos padrão o cabeçalho e rodapé, além dos elementos de identidade visual citados abaixo:
 
 <ul>
-<li>Paleta de cores: RGB: </li>
-<li>Font-family: </li>
-<li>Font-size:  </li>
+<li>Paleta de cores: RGB: #129912 #FFFFFF #000000 </li>
+<li>Font-family: Inter </li>
+<li>Font-size: 12px, 20px, 27px, 48px e 128px  </li>
 <li>Botões e elementos interativos: Estilo padronizado com cantos arredondados, cores de destaque e animações suaves ao passar o cursor.</li>  
 </ul>
 
