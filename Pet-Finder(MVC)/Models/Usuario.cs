@@ -11,19 +11,20 @@ namespace petfinder.Models
 
     public class Usuario
     {
-        
+        [Key]
         public int Id { get; set; }
 
-        [Required]
-        public string Nome { get; set; }
+        [Required(ErrorMessage = "O nome é obrigatório.")]
+        public string? Nome { get; set; }
 
-        [Required, EmailAddress]
-        public string Email { get; set; }
+        [Required(ErrorMessage = "O email é obrigatório.")]
+        public string? Email { get; set; }
 
-        [Required]
-        public string Senha { get; set; }
+        [Required(ErrorMessage = "A senha é obrigatória.")]
+        public string? Senha { get; set; }
 
-        public string Telefone { get; set; }
+        public string? Telefone { get; set; }
+        [Required(ErrorMessage = "O tipo de usuário é obrigatório.")]
         public TipoUsuario TipoUsuario { get; set; }
 
         public ICollection<Animal> Animais { get; set; } = new List<Animal>();
