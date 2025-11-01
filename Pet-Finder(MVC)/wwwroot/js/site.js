@@ -104,12 +104,14 @@ function initializeNavigation() {
 
     // Links principais (Início, Usuários, etc.)
     navLinks.forEach(link => {
+        const targetPage = link.getAttribute('data-page');
+
+        // Se o link não tiver data-page, não intercepta o clique (permite navegação MVC normal)
+        if (!targetPage) return;
+
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            const targetPage = this.getAttribute('data-page');
-            if (targetPage) {
-                switchPage(targetPage);
-            }
+            switchPage(targetPage);
         });
     });
 
@@ -267,7 +269,7 @@ function createAnimalCard(animal, type) {
     return card;
 }
 
-    // ---- Clicar na logo volta para a página inicial ----
+// ---- Clicar na logo volta para a página inicial ----
 document.addEventListener('DOMContentLoaded', function () {
     const logoLink = document.querySelector('.logo');
     if (logoLink) {
