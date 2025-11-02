@@ -30,9 +30,15 @@
                         </ul>
                     </li>
 
-                    <li><a href="#" class="nav-link" data-page="Usuarios">Usuários</a></li>
-                    <li><a href="#" class="nav-link" data-page="localizacoes">Localizações</a></li>
-                    <li><a href="#" class="nav-link" data-page="notificacoes">Notificações</a></li>
+                        <li class="nav-item">
+                            <a asp-controller="Usuarios" asp-action="Index" class="nav-link">Usuários</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Localizacao" asp-action="Index" class="nav-link">Localizacao</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Notificacao" asp-action="Index" class="nav-link">Notificações</a>
+                        </li>
                 </ul>
             </nav>
             

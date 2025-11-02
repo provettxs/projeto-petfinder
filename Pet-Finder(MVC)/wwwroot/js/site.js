@@ -99,23 +99,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // ---- Navegação entre páginas ----
 function initializeNavigation() {
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navLinks = document.querySelectorAll('.nav-link[data-page]'); // Seleciona apenas links com data-page
     const dropdownItems = document.querySelectorAll('.dropdown-item');
 
     // Links principais (Início, Usuários, etc.)
     navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
+        link.addEventListener('click', function (e) {
+            // Se o link tem data-page (e não é uma Tag Helper MVC), ele é tratado pelo JS
             e.preventDefault();
             const targetPage = this.getAttribute('data-page');
-            if (targetPage) {
-                switchPage(targetPage);
-            }
+            switchPage(targetPage);
         });
     });
 
     // Itens do submenu "Animais"
     dropdownItems.forEach(item => {
-        item.addEventListener('click', function(e) {
+        item.addEventListener('click', function (e) {
             e.preventDefault();
             const targetPage = this.getAttribute('data-page');
             switchPage(targetPage);
