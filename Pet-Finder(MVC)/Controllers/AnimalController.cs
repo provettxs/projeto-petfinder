@@ -162,5 +162,27 @@ namespace petfinder.Controllers
                 animal.Foto = $"imagens/animais/{nomeArquivo}";
             }
         }
+
+        public async Task<IActionResult> Perdidos()
+        {
+            var perdidos = await _context.Animais
+                .Include(a => a.Usuario)
+                .Where(a => a.EstaPerdido == true)
+                .ToListAsync();
+
+            ViewData["Title"] = "Animais Perdidos";
+            return View("ListaAnimais", perdidos);
+        }
+
+        public async Task<IActionResult> Encontrados()
+        {
+            var encontrados = await _context.Animais
+                .Include(a => a.Usuario)
+                .Where(a => a.EstaPerdido == false)
+                .ToListAsync();
+
+            ViewData["Title"] = "Animais Encontrados";
+            return View("ListaAnimais", encontrados);
+        }
     }
 }
