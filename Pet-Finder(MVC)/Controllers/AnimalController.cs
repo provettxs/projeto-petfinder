@@ -184,5 +184,59 @@ namespace petfinder.Controllers
             ViewData["Title"] = "Animais Encontrados";
             return View("ListaAnimais", encontrados);
         }
+
+        // --- API para retornar os dados em JSON ---
+        [HttpGet]
+        public async Task<IActionResult> GetPerdidos()
+        {
+            var animais = await _context.Animais
+                .Include(a => a.Usuario)
+                .Where(a => a.EstaPerdido == true)
+                .Select(a => new
+                {
+                    id = a.Id,
+                    nome = a.Nome,
+                    especie = a.Tipo.ToString(),
+                    raca = a.Raca,
+                    porte = a.Porte.ToString(),
+                    cor = "Não informada", // pode adicionar campo real se quiser
+                    idade = $"{a.Idade} anos",
+                    ultimaLocalizacao = "Não informada",
+                    dataDesaparecimento = "Não informada",
+                    contato = a.Usuario != null ? a.Usuario.Email : "",
+                    descricao = a.Descricao,
+                    foto = a.Foto
+                })
+                .ToListAsync();
+
+            return Json(animais);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetEncontrados()
+        {
+            var animais = await _context.Animais
+                .Include(a => a.Usuario)
+                .Where(a => a.EstaPerdido == false)
+                .Select(a => new
+                {
+                    id = a.Id,
+                    nome = a.Nome,
+                    especie = a.Tipo.ToString(),
+                    raca = a.Raca,
+                    porte = a.Porte.ToString(),
+                    cor = "Não informada",
+                    idade = $"{a.Idade} anos",
+                    localEncontrado = "Não informado",
+                    dataEncontrado = "Não informada",
+                    contato = a.Usuario != null ? a.Usuario.Email : "",
+                    descricao = a.Descricao,
+                    foto = a.Foto
+                })
+                .ToListAsync();
+
+            return Json(animais);
+        }
+
     }
 }

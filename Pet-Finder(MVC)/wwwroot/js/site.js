@@ -1,5 +1,5 @@
 // Dados de exemplo para animais perdidos e encontrados
-const animaisData = {
+/*const animaisData = {
     perdidos: [
         {
             id: 1,
@@ -82,7 +82,32 @@ const animaisData = {
             descricao: "Muito dócil, estava perdida e assustada. Não tinha identificação."
         }
     ]
-};
+};*/
+
+const animaisData = { perdidos: [], encontrados: [] };
+
+document.addEventListener('DOMContentLoaded', async function () {
+    await carregarDadosDosAnimais();
+    initializeNavigation();
+    initializeButtons();
+    initializeModal();
+    loadAnimalCards();
+});
+
+async function carregarDadosDosAnimais() {
+    try {
+        const [perdidosRes, encontradosRes] = await Promise.all([
+            fetch('/Animal/GetPerdidos'),
+            fetch('/Animal/GetEncontrados')
+        ]);
+
+        animaisData.perdidos = await perdidosRes.json();
+        animaisData.encontrados = await encontradosRes.json();
+    } catch (erro) {
+        console.error('Erro ao carregar dados dos animais:', erro);
+    }
+}
+
 
 // Elementos do DOM
 let currentPage = 'home';
@@ -231,9 +256,13 @@ function createAnimalCard(animal, type) {
     const statusClass = type === 'perdidos' ? 'status-perdido' : 'status-encontrado';
     const localizacao = type === 'perdidos' ? animal.ultimaLocalizacao : animal.localEncontrado;
 
+    const fotoUrl = animal.foto
+        ? `/${animal.foto}`
+        : '/imagens/sem-foto-animal.png';
+
     card.innerHTML = `
         <div class="animal-image">
-            <i class="fas fa-${animal.especie.toLowerCase() === 'gato' ? 'cat' : 'dog'}"></i>
+            <img src="${fotoUrl}" alt="${animal.nome}" class="animal-foto" />
         </div>
         <div class="animal-info">
             <h3>${animal.nome}</h3>
@@ -301,13 +330,15 @@ function openAnimalModal(animal, type) {
     const localizacao = type === 'perdidos' ? animal.ultimaLocalizacao : animal.localEncontrado;
     const data = type === 'perdidos' ? animal.dataDesaparecimento : animal.dataEncontrado;
     const dataLabel = type === 'perdidos' ? 'Desaparecimento' : 'Encontrado';
+    const fotoUrl = animal.foto ? `/${animal.foto}` : '/imagens/sem-foto-animal.png';
 
     modalBody.innerHTML = `
         <h2>${animal.nome}</h2>
         <div style="display: flex; align-items: center; gap: 15px; margin: 20px 0;">
-            <div style="width: 100px; height: 100px; background: linear-gradient(135deg, #3aa931 0%, #2e8a27 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
-                <i class="fas fa-${animal.especie.toLowerCase() === 'gato' ? 'cat' : 'dog'}"></i>
-            </div>
+            <img src="${fotoUrl}" alt="${animal.nome}"
+                style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 8px rgba(0,0,0,0.15);">
+
+            <div>
             <div>
                 <span class="animal-status ${type === 'perdidos' ? 'status-perdido' : 'status-encontrado'}" style="font-size: 1rem;">
                     ${statusText}
