@@ -9,7 +9,7 @@ env:
   AZURE_WEBAPP_PACKAGE_PATH: ./publish
   CONFIGURATION: Release
   DOTNET_CORE_VERSION: 8.0.x
-  WORKING_DIRECTORY: "./Localizador de animais de estimação (MVC)/Pet-Finder(MVC)"
+  WORKING_DIRECTORY: "./Pet-Finder(MVC)/petfinderDB/Pet-Finder(MVC)/petfinder.csproj"
 
 jobs:
   build:
