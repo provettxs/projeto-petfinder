@@ -1,0 +1,158 @@
+@{
+    ViewData["Title"] = "Início";
+}
+
+<!-- Home Section -->
+<section id="home" class="page-section active full-width-bg hero-bg">
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Reencontre <span>seu amigo!</span></h1>
+                    <p>Conectamos pessoas que perderam seus pets com quem os encontrou, facilitando reencontros felizes.</p>
+
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Pesquisar animais perdidos ou encontrados...">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" id="learnMoreBtn">Saiba mais</button>
+                        <button class="btn btn-outline" id="recentCasesBtn">Ver casos recentes</button>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-paw"></i>
+                        <img src="~/imagens/dogfoto1.jpeg" alt="Dog Homepage">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features full-width-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como o Pet Finder funciona</h2>
+                <p>Uma plataforma simples e eficiente para reunir animais e seus donos</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Busca Avançada</h3>
+                    <p>Encontre animais perdidos ou registre animais encontrados com nossa ferramenta de busca inteligente.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Mapa Interativo</h3>
+                    <p>Visualize todos os casos registrados em um mapa interativo com filtros por localização e data.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Notificações</h3>
+                    <p>Receba alertas quando um animal compatível com suas buscas for registrado no sistema.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta full-width-bg">
+        <div class="container">
+            <h2>Junte-se à nossa comunidade</h2>
+            <p>Ajude a reunir animais e seus donos. Cada registro aumenta as chances de um reencontro feliz.</p>
+            <button class="btn btn-light" id="ctaBtn">Cadastre-se agora</button>
+        </div>
+    </section>
+</section>
+
+<!-- Perdidos Section -->
+<section id="perdidos" class="page-section full-width-bg">
+    <div class="animals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Animais Perdidos</h2>
+                <p>Ajude a encontrar esses amigos que estão procurando por seus donos</p>
+            </div>
+
+            <div class="animals-grid" id="perdidosGrid">
+                <!-- Cards de animais perdidos serão gerados dinamicamente -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Encontrados Section -->
+<section id="encontrados" class="page-section full-width-bg">
+    <div class="animals-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Animais Encontrados</h2>
+                <p>Estes animais foram encontrados e estão aguardando por seus donos</p>
+            </div>
+
+            <div class="animals-grid" id="encontradosGrid">
+                <!-- Cards de animais encontrados serão gerados dinamicamente -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal -->
+<div id="animalModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="full-width-bg">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Pet Finder</h3>
+                <p>Conectando animais perdidos com seus donos desde 2025.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Links Rápidos</h3>
+                <a href="#" class="nav-link" data-page="home">Início</a>
+                <a href="#" class="nav-link" data-page="perdidos">Animais Perdidos</a>
+                <a href="#" class="nav-link" data-page="encontrados">Animais Encontrados</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> contato@petfinder.com</p>
+                <p><i class="fas fa-phone"></i> (99) 99999-9999</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Pet Finder - Todos os direitos reservados</p>
+        </div>
+    </div>
+</footer>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="~/js/site.js"></script>
+}

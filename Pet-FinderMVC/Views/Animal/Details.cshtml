@@ -1,0 +1,81 @@
+﻿@model petfinder.Models.Animal
+
+@{
+    ViewData["Title"] = "Detalhes do Animal";
+}
+
+<h1>Detalhes do Animal</h1>
+
+<div>
+    
+    <hr />
+
+    
+    
+        <img src="@Url.Content("~/" + Model.Foto)" alt="@Model.Nome" class="img-thumbnail" width="300" height="300" />
+    
+
+    <dl class="row">
+
+     
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Nome)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Nome)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Tipo)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Tipo)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Porte)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Porte)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Idade)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Idade)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Raca)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Raca)
+        </dd>
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.Cor)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.Cor)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.UltimaLocalizacao)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.UltimaLocalizacao)</dd>
+
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.DataDesaparecimento)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(m => m.DataDesaparecimento)</dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Descricao)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descricao)
+        </dd>
+        <dt class="col-sm-2">@Html.DisplayNameFor(m => m.EstaPerdido)</dt>
+        <dd class="col-sm-10">
+            @(Model.EstaPerdido ? "Sim" : "Não")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Usuario)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Usuario.Email)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-info">Edit</a> |
+    <a asp-controller="Home" asp-action="Index" class="btn btn-info">Voltar</a>
+    
+</div>

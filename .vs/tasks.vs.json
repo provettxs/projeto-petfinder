@@ -1,0 +1,10 @@
+{
+  "version": "0.2.1",
+  "tasks": [
+    {
+      "taskLabel": "tarefa-Pet-Finder(MVC)",
+      "appliesTo": "Pet-Finder(MVC)/",
+      "type": "launch"
+    }
+  ]
+}

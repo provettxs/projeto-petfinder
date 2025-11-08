@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PetFinder</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/petfinder.styles.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <div class="container">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="~/lib/logopetfinder.png" alt="PetFinder Logo" width="80" height="80" style="margin-right:-3px;" />
+                <div class="logo-text"></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Início</a></li>
+
+                    <!-- Dropdown Animais -->
+                    <li class="dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Animais</a>
+                        <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a asp-controller="Animal" asp-action="Create" class="nav-link">Cadastrar Animais</a>
+                                </li>
+                            <li><a href="#" class="dropdown-item" data-page="perdidos">Perdidos</a></li>
+                            <li><a href="#" class="dropdown-item" data-page="encontrados">Encontrados</a></li>
+                        </ul>
+                    </li>
+
+                   
+                        <li class="nav-item">
+                            <a asp-controller="Usuarios" asp-action="Index" class="nav-link">Usuários</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Localizacao" asp-action="Index" class="nav-link">Localizacao</a>
+                        </li>
+                        <li class="nav-item">
+                            <a asp-controller="Notificacao" asp-action="Index" class="nav-link">Notificações</a>
+                        </li>
+                </ul>
+            </nav>
+            
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Entrar</button>
+                <button class="btn btn-primary" id="registerBtn">Cadastrar</button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
