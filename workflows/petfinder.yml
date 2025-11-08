@@ -10,7 +10,7 @@ env:
   AZURE_WEBAPP_PACKAGE_PATH: .\published
   CONFIGURATION: Release
   DOTNET_CORE_VERSION: 8.0.x
-  PROJECT_PATH: "./Pet-Finder(MVC)/petfinder.csproj"
+  PROJECT_PATH: "./Pet-FinderMVC/petfinder.csproj"
 
 jobs:
   build:
