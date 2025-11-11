@@ -1,17 +1,6 @@
 {
   "ExpandedNodes": [
-    "",
-    "\\Pet-Finder(MVC)",
-<<<<<<< HEAD
-    "\\Pet-Finder(MVC)\\Controllers",
-    "\\Pet-Finder(MVC)\\petfinder"
+    ""
   ],
-  "SelectedNode": "\\Pet-Finder(MVC)\\Controllers\\UsuariosController.cs",
-=======
-    "\\Pet-Finder(MVC)\\wwwroot",
-    "\\Pet-Finder(MVC)\\wwwroot\\js"
-  ],
-  "SelectedNode": "\\Pet-Finder(MVC)\\wwwroot\\js\\site.js",
->>>>>>> 6d57c38db54c065f746eb8e9975e83d4c0f983ab
   "PreviewInSolutionExplorer": false
 }

@@ -1,111 +1,135 @@
 ﻿@model petfinder.Models.Animal
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar Animal";
 }
 
-<h1>Edit</h1>
-
-<h4>Animal</h4>
+<h2 class="text-center mb-4">Editar informações do Animal</h2>
 <hr />
-<div class="row">
-    <div class="col-md-4">
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
         <form asp-action="Edit" enctype="multipart/form-data" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Nome" class="form-label">Nome do Animal</label>
+                <input asp-for="Nome" class="form-control" placeholder="Digite o nome do animal" />
                 <span asp-validation-for="Nome" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Tipo" class="control-label">Tipo do Animal</label>
-                <select asp-for="Tipo" class="form-control"
-                        asp-items="ViewBag.Tipos">
+
+            <div class="form-group mb-3">
+                <label asp-for="Tipo" class="form-label">Tipo do Animal</label>
+                <select asp-for="Tipo" class="form-select" asp-items="ViewBag.Tipos">
                     <option value="">Selecione</option>
                 </select>
                 <span asp-validation-for="Tipo" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Porte" class="control-label">Porte</label>
-                <select asp-for="Porte" class="form-control"
-                        asp-items="ViewBag.Portes">
+
+            <div class="form-group mb-3">
+                <label asp-for="Porte" class="form-label">Porte</label>
+                <select asp-for="Porte" class="form-select" asp-items="ViewBag.Portes">
                     <option value="">Selecione</option>
                 </select>
                 <span asp-validation-for="Porte" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Idade" class="control-label"></label>
-                <input asp-for="Idade" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Idade" class="form-label">Idade</label>
+                <input asp-for="Idade" class="form-control" placeholder="Ex: 2 anos" />
                 <span asp-validation-for="Idade" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Raca" class="control-label"></label>
-                <input asp-for="Raca" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Raca" class="form-label">Raça</label>
+                <input asp-for="Raca" class="form-control" placeholder="Digite a raça" />
                 <span asp-validation-for="Raca" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Cor" class="control-label"></label>
-                <input asp-for="Cor" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Cor" class="form-label">Cor</label>
+                <input asp-for="Cor" class="form-control" placeholder="Digite a cor" />
                 <span asp-validation-for="Cor" class="text-danger"></span>
+            </div>
 
-                <div class="form-group">
-                    <label asp-for="UltimaLocalizacao" class="control-label">Endereço/Localização</label>
-                    <input asp-for="UltimaLocalizacao" class="form-control" id="UltimaLocalizacaoInput" readonly />
-                    <span asp-validation-for="UltimaLocalizacao" class="text-danger"></span>
-                </div>
+            <div class="form-group mb-3">
+                <label asp-for="UltimaLocalizacao" class="form-label">Endereço / Localização</label>
+                <input asp-for="UltimaLocalizacao" class="form-control" id="UltimaLocalizacaoInput" readonly />
+                <span asp-validation-for="UltimaLocalizacao" class="text-danger"></span>
 
-                <div class="form-group">
-                    <button type="button" id="btnLocalizar" class="btn btn-success">
+                <div class="mt-2">
+                    <button type="button" id="btnLocalizar" class="btn btn-success w-100">
                         📍 Obter minha localização
                     </button>
                 </div>
+            </div>
 
-                <div class="form-group" style="display:none;">
-                    <input type="hidden" class="form-control" id="Latitude" name="Latitude" />
-                </div>
+            <input type="hidden" id="Latitude" name="Latitude" />
+            <input type="hidden" id="Longitude" name="Longitude" />
 
-                <div class="form-group" style="display:none;">
-                    <input type="hidden" class="form-control" id="Longitude" name="Longitude" />
-                </div>
-                <div class="form-group">
-                <label asp-for="DataDesaparecimento" class="control-label"></label>
-                <input asp-for="DataDesaparecimento" class="form-control" />
+            <div class="form-group mb-3">
+                <label asp-for="DataDesaparecimento" class="form-label">Data do Desaparecimento</label>
+                <input asp-for="DataDesaparecimento" class="form-control" type="date" />
                 <span asp-validation-for="DataDesaparecimento" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="Descricao" class="control-label"></label>
-                <input asp-for="Descricao" class="form-control" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Descricao" class="form-label">Descrição</label>
+                <textarea asp-for="Descricao" class="form-control" rows="3" placeholder="Digite uma breve descrição do animal"></textarea>
                 <span asp-validation-for="Descricao" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label>O animal está perdido?</label>
-                <select asp-for="EstaPerdido" class="form-control">
+
+            <div class="form-group mb-3">
+                <label asp-for="EstaPerdido" class="form-label">O animal está perdido?</label>
+                <select asp-for="EstaPerdido" class="form-select">
                     <option value="true">Sim</option>
                     <option value="false">Não</option>
                 </select>
             </div>
-           
-            <div class="form-group">
-                <label asp-for="UsuarioId" class="control-label"></label>
-                <select asp-for="UsuarioId" class="form-control" asp-items="ViewBag.UsuarioId"></select>
+
+            <div class="form-group mb-3">
+                <label asp-for="UsuarioId" class="form-label">Usuário Responsável</label>
+                <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"></select>
                 <span asp-validation-for="UsuarioId" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="ImagemUpload" class="control-label">Foto</label>
+
+            <div class="form-group mb-4">
+                <label asp-for="ImagemUpload" class="form-label">Foto do Animal</label>
                 <input asp-for="ImagemUpload" type="file" class="form-control" />
             </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-secondary">← Voltar</a>
+                <input type="submit" value="Salvar alterações" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        document.getElementById("btnLocalizar")?.addEventListener("click", function () {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (pos) {
+                    document.getElementById("Latitude").value = pos.coords.latitude;
+                    document.getElementById("Longitude").value = pos.coords.longitude;
+
+                    const url = `https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`;
+                    fetch(url)
+                        .then(res => res.json())
+                        .then(data => {
+                            document.getElementById("UltimaLocalizacaoInput").value = data.display_name || "Localização obtida";
+                        })
+                        .catch(() => alert("Erro ao obter endereço."));
+                }, function (err) {
+                    alert("Não foi possível acessar sua localização.");
+                });
+            } else {
+                alert("Geolocalização não é suportada neste navegador.");
+            }
+        });
+    </script>
 }

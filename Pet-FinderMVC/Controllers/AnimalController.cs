@@ -2,7 +2,6 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,17 +9,23 @@ using petfinder.Models;
 
 namespace petfinder.Controllers
 {
-    public class AnimalController(AppDbContext context) : Controller
+    public class AnimalController : Controller
     {
-        private readonly AppDbContext _context = context;
+        private readonly AppDbContext _context;
 
+        public AnimalController(AppDbContext context)
+        {
+            _context = context;
+        }
 
+        // LISTAGEM GERAL
         public async Task<IActionResult> Index()
         {
             var animais = _context.Animais.Include(a => a.Usuario);
             return View(await animais.ToListAsync());
         }
 
+        // DETALHES
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
@@ -34,14 +39,30 @@ namespace petfinder.Controllers
             return View(animal);
         }
 
+        // CRIAÇÃO (GET)
         public IActionResult Create()
         {
             ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email");
-            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal));
-            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal));
+
+            // Opções fixas (texto correto no dropdown)
+            ViewBag.Tipos = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Cachorro", Text = "Cachorro" },
+                new SelectListItem { Value = "Gato", Text = "Gato" },
+                new SelectListItem { Value = "Outros", Text = "Outros" }
+            };
+
+            ViewBag.Portes = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Pequeno", Text = "Pequeno" },
+                new SelectListItem { Value = "Médio", Text = "Médio" },
+                new SelectListItem { Value = "Grande", Text = "Grande" }
+            };
+
             return View();
         }
 
+        // CRIAÇÃO (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Animal animal)
@@ -52,16 +73,43 @@ namespace petfinder.Controllers
 
                 _context.Add(animal);
                 await _context.SaveChangesAsync();
+
+                // 🔔 Notificação automática
+                var usuario = await _context.Usuarios.FindAsync(animal.UsuarioId);
+                var notificacao = new Notificacao
+                {
+                    UsuarioId = animal.UsuarioId,
+                    Mensagem = $"O usuário {usuario?.Nome ?? "Desconhecido"} cadastrou um novo animal ({animal.Nome}) como {(animal.EstaPerdido ? "PERDIDO" : "ENCONTRADO")}.",
+                    DataHora = DateTime.Now
+                };
+
+                _context.Notificacoes.Add(notificacao);
+                await _context.SaveChangesAsync();
+
                 return RedirectToAction(nameof(Details), new { id = animal.Id });
             }
 
+            // Em caso de erro no formulário
             ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
-            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal));
-            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal));
+
+            ViewBag.Tipos = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Cachorro", Text = "Cachorro", Selected = (animal?.Tipo.ToString() == "Cachorro") },
+                new SelectListItem { Value = "Gato", Text = "Gato", Selected = (animal?.Tipo.ToString() == "Gato") },
+                new SelectListItem { Value = "Outros", Text = "Outros", Selected = (animal?.Tipo.ToString() == "Outros") }
+            };
+
+            ViewBag.Portes = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Pequeno", Text = "Pequeno", Selected = (animal?.Porte.ToString() == "Pequeno") },
+                new SelectListItem { Value = "Médio", Text = "Médio", Selected = (animal?.Porte.ToString() == "Médio") },
+                new SelectListItem { Value = "Grande", Text = "Grande", Selected = (animal?.Porte.ToString() == "Grande") }
+            };
 
             return View(animal);
         }
 
+        // EDIÇÃO (GET)
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -70,18 +118,25 @@ namespace petfinder.Controllers
             if (animal == null) return NotFound();
 
             ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
-            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal))
-                                .Cast<TipoAnimal>()
-                                .Select(t => new SelectListItem { Value = t.ToString(), Text = t.ToString() })
-                                .ToList();
-            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal))
-                                 .Cast<PorteAnimal>()
-                                 .Select(p => new SelectListItem { Value = p.ToString(), Text = p.ToString() })
-                                 .ToList();
+
+            ViewBag.Tipos = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Cachorro", Text = "Cachorro", Selected = (animal?.Tipo.ToString() == "Cachorro") },
+                new SelectListItem { Value = "Gato", Text = "Gato", Selected = (animal?.Tipo.ToString() == "Gato") },
+                new SelectListItem { Value = "Outros", Text = "Outros", Selected = (animal?.Tipo.ToString() == "Outros") }
+            };
+
+            ViewBag.Portes = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Pequeno", Text = "Pequeno", Selected = (animal?.Porte.ToString() == "Pequeno") },
+                new SelectListItem { Value = "Médio", Text = "Médio", Selected = (animal?.Porte.ToString() == "Médio") },
+                new SelectListItem { Value = "Grande", Text = "Grande", Selected = (animal?.Porte.ToString() == "Grande") }
+            };
 
             return View(animal);
         }
 
+        // EDIÇÃO (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Animal animal)
@@ -92,32 +147,58 @@ namespace petfinder.Controllers
             {
                 try
                 {
-                    await ProcessarUploadImagem(animal);
+                    var animalAntigo = await _context.Animais.AsNoTracking()
+                        .FirstOrDefaultAsync(a => a.Id == animal.Id);
 
+                    await ProcessarUploadImagem(animal);
                     _context.Update(animal);
                     await _context.SaveChangesAsync();
+
+                    // 🔔 Notificação de animal encontrado
+                    if (animalAntigo != null && animalAntigo.EstaPerdido && !animal.EstaPerdido)
+                    {
+                        var usuario = await _context.Usuarios.FindAsync(animal.UsuarioId);
+                        var notificacao = new Notificacao
+                        {
+                            UsuarioId = animal.UsuarioId,
+                            Mensagem = $"O usuário {usuario?.Nome ?? "Desconhecido"} marcou o animal {animal.Nome} como ENCONTRADO!",
+                            DataHora = DateTime.Now
+                        };
+
+                        _context.Notificacoes.Add(notificacao);
+                        await _context.SaveChangesAsync();
+                    }
                 }
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!AnimalExists(animal.Id)) return NotFound();
                     throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
 
+            // Recarregar selects em caso de erro
             ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", animal.UsuarioId);
-            ViewBag.Tipos = Enum.GetValues(typeof(TipoAnimal))
-                                .Cast<TipoAnimal>()
-                                .Select(t => new SelectListItem { Value = t.ToString(), Text = t.ToString() })
-                                .ToList();
-            ViewBag.Portes = Enum.GetValues(typeof(PorteAnimal))
-                                 .Cast<PorteAnimal>()
-                                 .Select(p => new SelectListItem { Value = p.ToString(), Text = p.ToString() })
-                                 .ToList();
+
+            ViewBag.Tipos = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Cachorro", Text = "Cachorro", Selected = (animal?.Tipo.ToString() == "Cachorro") },
+                new SelectListItem { Value = "Gato", Text = "Gato", Selected = (animal?.Tipo.ToString() == "Gato") },
+                new SelectListItem { Value = "Outros", Text = "Outros", Selected = (animal?.Tipo.ToString() == "Outros") }
+            };
+
+            ViewBag.Portes = new List<SelectListItem>
+            {
+                new SelectListItem { Value = "Pequeno", Text = "Pequeno", Selected = (animal?.Porte.ToString() == "Pequeno") },
+                new SelectListItem { Value = "Médio", Text = "Médio", Selected = (animal?.Porte.ToString() == "Médio") },
+                new SelectListItem { Value = "Grande", Text = "Grande", Selected = (animal?.Porte.ToString() == "Grande") }
+            };
 
             return View(animal);
         }
 
+        // EXCLUSÃO
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -145,6 +226,7 @@ namespace petfinder.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        // AUXILIARES
         private bool AnimalExists(int id) => _context.Animais.Any(e => e.Id == id);
 
         private static async Task ProcessarUploadImagem(Animal animal)
@@ -163,81 +245,5 @@ namespace petfinder.Controllers
                 animal.Foto = $"imagens/animais/{nomeArquivo}";
             }
         }
-
-        public async Task<IActionResult> Perdidos()
-        {
-            var perdidos = await _context.Animais
-                .Include(a => a.Usuario)
-                .Where(a => a.EstaPerdido == true)
-                .ToListAsync();
-
-            ViewData["Title"] = "Animais Perdidos";
-            return View("ListaAnimais", perdidos);
-        }
-
-        public async Task<IActionResult> Encontrados()
-        {
-            var encontrados = await _context.Animais
-                .Include(a => a.Usuario)
-                .Where(a => a.EstaPerdido == false)
-                .ToListAsync();
-
-            ViewData["Title"] = "Animais Encontrados";
-            return View("ListaAnimais", encontrados);
-        }
-
-        // --- API para retornar os dados em JSON ---
-        [HttpGet]
-        public async Task<IActionResult> GetPerdidos()
-        {
-            var animais = await _context.Animais
-                .Include(a => a.Usuario)
-                .Where(a => a.EstaPerdido == true)
-                .Select(a => new
-                {
-                    id = a.Id,
-                    nome = a.Nome,
-                    especie = a.Tipo.ToString(),
-                    raca = a.Raca,
-                    porte = a.Porte.ToString(),
-                    cor = a.Cor, // pode adicionar campo real se quiser
-                    idade = $"{a.Idade} anos",
-                    ultimaLocalizacao = a.UltimaLocalizacao,
-                    dataDesaparecimento = a.DataDesaparecimento.HasValue ? a.DataDesaparecimento.Value.ToString("dd/MM/yyyy") : "",
-                    contato = a.Usuario != null ? a.Usuario.Email : "",
-                    descricao = a.Descricao,
-                    foto = a.Foto
-                })
-                .ToListAsync();
-
-            return Json(animais);
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> GetEncontrados()
-        {
-            var animais = await _context.Animais
-                .Include(a => a.Usuario)
-                .Where(a => a.EstaPerdido == false)
-                .Select(a => new
-                {
-                    id = a.Id,
-                    nome = a.Nome,
-                    especie = a.Tipo.ToString(),
-                    raca = a.Raca,
-                    porte = a.Porte.ToString(),
-                    cor = a.Cor,
-                    idade = $"{a.Idade} anos",
-                    localEncontrado = a.UltimaLocalizacao,
-                    dataEncontrado = a.DataDesaparecimento.HasValue ? a.DataDesaparecimento.Value.ToString("dd/MM/yyyy") : "",
-                    contato = a.Usuario != null ? a.Usuario.Email : "",
-                    descricao = a.Descricao,
-                    foto = a.Foto
-                })
-                .ToListAsync();
-
-            return Json(animais);
-        }
-
     }
 }

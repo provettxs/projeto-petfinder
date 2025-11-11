@@ -1,36 +1,41 @@
 ﻿@model petfinder.Models.Notificacao
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes da Notificação";
 }
 
-<h1>Details</h1>
+<div class="form-page">
+    <div class="form-header">
+        <h1>Detalhes da Notificação</h1>
+        <a asp-action="Index" class="btn btn-add-outline">Voltar</a>
+    </div>
 
-<div>
-    <h4>Notificacao</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Mensagem)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Mensagem)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DataHora)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.DataHora)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Usuario)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Usuario.Email)
-        </dd>
-    </dl>
+    <div class="form-card">
+        <div class="notification-details">
+            <div class="detail-item">
+                <strong>Mensagem:</strong>
+                <p>@Model.Mensagem</p>
+            </div>
+
+            <div class="detail-item">
+                <strong>Data / Hora:</strong>
+                <p>@Model.DataHora.ToString("dd/MM/yyyy HH:mm")</p>
+            </div>
+
+            <div class="detail-item">
+                <strong>Usuário (relacionado):</strong>
+                <p>@Model.Usuario?.Email</p>
+            </div>
+        </div>
+
+        <div class="form-actions mt-4">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Excluir</a>
+            <a asp-action="Index" class="btn btn-outline">Voltar</a>
+        </div>
+    </div>
 </div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
 
@@ -21,25 +18,24 @@ namespace petfinder.Controllers
         // GET: Notificacao
         public async Task<IActionResult> Index()
         {
-            var appDbContext = _context.Notificacoes.Include(n => n.Usuario);
-            return View(await appDbContext.ToListAsync());
+            var notificacoes = await _context.Notificacoes
+                .Include(n => n.Usuario)
+                .OrderByDescending(n => n.DataHora)
+                .ToListAsync();
+
+            return View(notificacoes);
         }
 
         // GET: Notificacao/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var notificacao = await _context.Notificacoes
                 .Include(n => n.Usuario)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (notificacao == null)
-            {
-                return NotFound();
-            }
+
+            if (notificacao == null) return NotFound();
 
             return View(notificacao);
         }
@@ -47,13 +43,11 @@ namespace petfinder.Controllers
         // GET: Notificacao/Create
         public IActionResult Create()
         {
-            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email");
+            ViewData["UsuarioId"] = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(_context.Usuarios, "Id", "Email");
             return View();
         }
 
         // POST: Notificacao/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,Mensagem,DataHora,UsuarioId")] Notificacao notificacao)
@@ -64,38 +58,29 @@ namespace petfinder.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
+
+            ViewData["UsuarioId"] = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
             return View(notificacao);
         }
 
         // GET: Notificacao/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var notificacao = await _context.Notificacoes.FindAsync(id);
-            if (notificacao == null)
-            {
-                return NotFound();
-            }
-            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
+            if (notificacao == null) return NotFound();
+
+            ViewData["UsuarioId"] = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
             return View(notificacao);
         }
 
         // POST: Notificacao/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Mensagem,DataHora,UsuarioId")] Notificacao notificacao)
         {
-            if (id != notificacao.Id)
-            {
-                return NotFound();
-            }
+            if (id != notificacao.Id) return NotFound();
 
             if (ModelState.IsValid)
             {
@@ -107,51 +92,47 @@ namespace petfinder.Controllers
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!NotificacaoExists(notificacao.Id))
-                    {
                         return NotFound();
-                    }
                     else
-                    {
                         throw;
-                    }
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["UsuarioId"] = new SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
+
+            ViewData["UsuarioId"] = new Microsoft.AspNetCore.Mvc.Rendering.SelectList(_context.Usuarios, "Id", "Email", notificacao.UsuarioId);
             return View(notificacao);
         }
 
         // GET: Notificacao/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var notificacao = await _context.Notificacoes
                 .Include(n => n.Usuario)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (notificacao == null)
-            {
-                return NotFound();
-            }
+
+            if (notificacao == null) return NotFound();
 
             return View(notificacao);
         }
 
-        // POST: Notificacao/Delete/5
-        [HttpPost, ActionName("Delete")]
+        // POST: Notificacao/DeleteConfirmed/5
+        [HttpPost, ActionName("DeleteConfirmed")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var notificacao = await _context.Notificacoes.FindAsync(id);
-            if (notificacao != null)
+            if (notificacao == null)
             {
-                _context.Notificacoes.Remove(notificacao);
+                TempData["ErrorMessage"] = "A notificação selecionada não foi encontrada.";
+                return RedirectToAction(nameof(Index));
             }
 
+            _context.Notificacoes.Remove(notificacao);
             await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Notificação excluída com sucesso!";
             return RedirectToAction(nameof(Index));
         }
 

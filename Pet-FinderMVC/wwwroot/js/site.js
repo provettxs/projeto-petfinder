@@ -38,12 +38,18 @@ function initializeNavigation() {
     // Links principais (Início, Usuários, etc.)
     navLinks.forEach(link => {
         link.addEventListener('click', function (e) {
-            // Se o link tem data-page (e não é uma Tag Helper MVC), ele é tratado pelo JS
-            e.preventDefault();
             const targetPage = this.getAttribute('data-page');
+
+            if (targetPage === "usuarios" || targetPage === "notificacoes") {
+                return; // não intercepta o clique — permite que o link do Razor funcione normalmente
+            }
+
+            // Impede o redirecionamento padrão apenas para as páginas controladas via JS
+            e.preventDefault();
             switchPage(targetPage);
         });
     });
+
 
     // Itens do submenu "Animais"
     dropdownItems.forEach(item => {

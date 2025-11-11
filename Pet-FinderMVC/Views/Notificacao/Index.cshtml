@@ -1,47 +1,267 @@
 ﻿@model IEnumerable<petfinder.Models.Notificacao>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Notificações";
 }
 
-<h1>Index</h1>
+<div class="notifications-header">
+    <h1>Notificações</h1>
+    <p class="notifications-subtitle">
+        Aqui você pode visualizar e gerenciar suas notificações recentes.
+    </p>
+</div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Mensagem)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.DataHora)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Usuario)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Mensagem)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.DataHora)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Usuario.Email)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+<div class="notifications-container">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var item in Model.OrderByDescending(n => n.DataHora))
+        {
+            <div class="notification-card" id="notificacao-@item.Id">
+                <div class="notification-body">
+                    <p class="notification-message">@item.Mensagem</p>
+
+                    <button class="btn-delete" data-id="@item.Id" data-mensagem="@item.Mensagem" title="Excluir Notificação">
+                        ✖
+                    </button>
+                </div>
+
+                <div class="notification-footer">
+                    <span class="date">@item.DataHora.ToString("dd/MM/yyyy HH:mm")</span>
+                    <span class="user">@item.Usuario?.Email</span>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p class="no-notifications">Nenhuma notificação encontrada no momento.</p>
+    }
+</div>
+
+<!-- Modal de Confirmação -->
+<div id="confirmModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Confirmar Exclusão</h2>
+        <p id="modalMessage">Tem certeza que deseja excluir esta notificação?</p>
+        <div class="modal-actions">
+            <form id="deleteForm" method="post">
+                <input type="hidden" name="id" id="deleteId" />
+                <button type="submit" class="btn-confirm">Confirmar</button>
+            </form>
+            <button type="button" class="btn-cancel">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    .notifications-header {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .notifications-header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    .notifications-subtitle {
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .notifications-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .notification-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 16px 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        transition: 0.2s ease-in-out;
+        border-left: 5px solid #007bff;
+        position: relative;
+    }
+
+    .notification-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .notification-body {
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    .notification-message {
+        font-size: 1.05rem;
+        color: #333;
+        margin: 0;
+        flex: 1;
+        padding-right: 10px;
+    }
+
+    .btn-delete {
+        background: transparent;
+        border: none;
+        color: #e63946;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-delete:hover {
+        color: #b71c1c;
+        transform: scale(1.1);
+    }
+
+    .notification-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        color: #777;
+    }
+
+    .date {
+        font-style: italic;
+    }
+
+    .user {
+        font-weight: 500;
+        color: #007bff;
+    }
+
+    .no-notifications {
+        text-align: center;
+        color: #777;
+        font-size: 1.1rem;
+        margin-top: 40px;
+    }
+
+    /* ==== Modal ==== */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        margin: 12% auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 400px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        text-align: center;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.95); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-content h2 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .modal-content p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .btn-confirm {
+        background-color: #e63946;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-confirm:hover {
+        background-color: #b71c1c;
+    }
+
+    .btn-cancel {
+        background-color: #ccc;
+        color: #333;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn-cancel:hover {
+        background-color: #aaa;
+    }
+
+    .close {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 1.3rem;
+        color: #888;
+        cursor: pointer;
+    }
+
+    .close:hover {
+        color: #000;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        const modal = document.getElementById('confirmModal');
+        const deleteButtons = document.querySelectorAll('.btn-delete');
+        const closeBtn = document.querySelector('.close');
+        const cancelBtn = document.querySelector('.btn-cancel');
+        const deleteForm = document.getElementById('deleteForm');
+        const deleteIdInput = document.getElementById('deleteId');
+        const modalMessage = document.getElementById('modalMessage');
+
+        deleteButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-id');
+                const msg = btn.getAttribute('data-mensagem');
+                deleteIdInput.value = id;
+                modalMessage.textContent = `Tem certeza que deseja excluir a notificação: "${msg}"?`;
+                deleteForm.action = `/Notificacao/Delete/${id}`;
+                modal.style.display = 'block';
+            });
+        });
+
+        closeBtn.onclick = () => modal.style.display = 'none';
+        cancelBtn.onclick = () => modal.style.display = 'none';
+
+        window.onclick = (event) => {
+            if (event.target == modal) modal.style.display = 'none';
+        };
+    </script>
 }
-    </tbody>
-</table>

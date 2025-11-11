@@ -1,42 +1,48 @@
 ﻿@model petfinder.Models.Notificacao
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Editar Notificação";
 }
 
-<h1>Edit</h1>
+<div class="form-page">
+    <div class="form-header">
+        <h1>Editar Notificação</h1>
+        <a asp-action="Index" class="btn btn-add-outline">Voltar</a>
+    </div>
 
-<h4>Notificacao</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-card">
+        <form asp-action="Edit" method="post" class="notify-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
             <input type="hidden" asp-for="Id" />
+
             <div class="form-group">
-                <label asp-for="Mensagem" class="control-label"></label>
-                <input asp-for="Mensagem" class="form-control" />
+                <label asp-for="Mensagem" class="form-label">Mensagem</label>
+                <textarea asp-for="Mensagem" class="form-control" rows="4" placeholder="Edite a mensagem da notificação..."></textarea>
                 <span asp-validation-for="Mensagem" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="DataHora" class="control-label"></label>
-                <input asp-for="DataHora" class="form-control" />
-                <span asp-validation-for="DataHora" class="text-danger"></span>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="DataHora" class="form-label">Data / Hora</label>
+                    <input asp-for="DataHora" class="form-control" type="datetime-local" />
+                    <span asp-validation-for="DataHora" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="UsuarioId" class="form-label">Usuário (relacionado)</label>
+                    <select asp-for="UsuarioId" class="form-control" asp-items="ViewBag.UsuarioId">
+                        <option value="">-- Selecionar usuário --</option>
+                    </select>
+                    <span asp-validation-for="UsuarioId" class="text-danger"></span>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="UsuarioId" class="control-label"></label>
-                <select asp-for="UsuarioId" class="form-control" asp-items="ViewBag.UsuarioId"></select>
-                <span asp-validation-for="UsuarioId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+
+            <div class="form-actions">
+                <input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-outline">Cancelar</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
