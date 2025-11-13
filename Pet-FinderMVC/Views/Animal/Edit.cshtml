@@ -106,30 +106,3 @@
         </form>
     </div>
 </div>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-
-    <script>
-        document.getElementById("btnLocalizar")?.addEventListener("click", function () {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function (pos) {
-                    document.getElementById("Latitude").value = pos.coords.latitude;
-                    document.getElementById("Longitude").value = pos.coords.longitude;
-
-                    const url = `https://nominatim.openstreetmap.org/reverse?lat=${pos.coords.latitude}&lon=${pos.coords.longitude}&format=json`;
-                    fetch(url)
-                        .then(res => res.json())
-                        .then(data => {
-                            document.getElementById("UltimaLocalizacaoInput").value = data.display_name || "Localização obtida";
-                        })
-                        .catch(() => alert("Erro ao obter endereço."));
-                }, function (err) {
-                    alert("Não foi possível acessar sua localização.");
-                });
-            } else {
-                alert("Geolocalização não é suportada neste navegador.");
-            }
-        });
-    </script>
-}
