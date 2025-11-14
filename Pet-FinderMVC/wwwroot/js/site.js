@@ -102,7 +102,7 @@ function initializeButtons() {
     const recentCasesBtn = document.getElementById('recentCasesBtn');
     const ctaBtn = document.getElementById('ctaBtn');
 
-    if (loginBtn) loginBtn.addEventListener('click', () => alert('Redirecionando para a página de login...'));
+    
     if (registerBtn) registerBtn.addEventListener('click', () => alert('Redirecionando para a página de cadastro...'));
 
     if (searchBtn) {

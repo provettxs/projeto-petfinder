@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
+using petfinder.Filters;
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
 
@@ -24,24 +21,6 @@ namespace petfinder.Controllers
             return View(await _context.Usuarios.ToListAsync());
         }
 
-        // GET: Usuarios/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
-
-            return View(usuario);
-        }
-
         // GET: Usuarios/Create
         public IActionResult Create()
         {
@@ -49,47 +28,111 @@ namespace petfinder.Controllers
         }
 
         // POST: Usuarios/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Nome,Email,Senha,Telefone,TipoUsuario")] Usuario usuario)
+        public async Task<IActionResult> Create(Usuario usuario)
         {
+            string email = usuario.Email?.ToString() ?? "";
+
+            if (_context.Usuarios.Any(u => u.Email == email))
+                ModelState.AddModelError("Email", "Esse email já está cadastrado.");
+
             if (ModelState.IsValid)
             {
+                usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
                 _context.Add(usuario);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+
+                // já loga o usuário ao cadastrar
+               
+                HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
+                HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
+
+                return RedirectToAction("Index", "Home");
             }
+
             return View(usuario);
         }
 
-        // GET: Usuarios/Edit/5
+        // GET: Login
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+      
+
+        [HttpPost]
+        public async Task<IActionResult> Login(string email, string senha)
+        {
+            string emailFix = email?.Trim() ?? "";
+            string senhaFix = senha?.Trim() ?? "";
+
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(u => u.Email == emailFix);
+
+            if (usuario == null || !BCrypt.Net.BCrypt.Verify(senhaFix, usuario.Senha))
+            {
+                ViewBag.Erro = "Email ou senha inválidos.";
+                return View();
+            }
+
+            // SALVA NA SESSÃO
+            HttpContext.Session.SetString("UsuarioEmail", usuario.Email ??"");
+            HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
+
+            return RedirectToAction("Index", "Home");
+        }
+
+
+        // LOGOUT
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Remove("UsuarioEmail");
+            HttpContext.Session.Remove("UsuarioNome");
+            return RedirectToAction("Login");
+        }
+
+        // -------------------------------------------
+        // CRUD padrão (Edit, Details, Delete)
+        // -------------------------------------------
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(m => m.Id == id);
+            if (usuario == null) return NotFound();
+
+            return View(usuario);
+        }
+
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var usuario = await _context.Usuarios.FindAsync(id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
+            if (usuario == null) return NotFound();
+
             return View(usuario);
         }
 
-        // POST: Usuarios/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Nome,Email,Senha,Telefone,TipoUsuario")] Usuario usuario)
+        public async Task<IActionResult> Edit(int id, Usuario usuario)
         {
-            if (id != usuario.Id)
+            if (id != usuario.Id) return NotFound();
+
+            var usuarioDb = await _context.Usuarios.AsNoTracking()
+                                                   .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (usuarioDb == null) return NotFound();
+
+            // Se a senha mudou, re-hash
+            if (usuario.Senha != usuarioDb.Senha)
             {
-                return NotFound();
+                usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
             }
 
             if (ModelState.IsValid)
@@ -102,38 +145,26 @@ namespace petfinder.Controllers
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!UsuarioExists(usuario.Id))
-                    {
                         return NotFound();
-                    }
                     else
-                    {
                         throw;
-                    }
                 }
                 return RedirectToAction(nameof(Index));
             }
             return View(usuario);
         }
 
-        // GET: Usuarios/Delete/5
+
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
-            var usuario = await _context.Usuarios
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (usuario == null)
-            {
-                return NotFound();
-            }
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(m => m.Id == id);
+            if (usuario == null) return NotFound();
 
             return View(usuario);
         }
 
-        // POST: Usuarios/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -142,9 +173,8 @@ namespace petfinder.Controllers
             if (usuario != null)
             {
                 _context.Usuarios.Remove(usuario);
+                await _context.SaveChangesAsync();
             }
-
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
@@ -152,7 +182,5 @@ namespace petfinder.Controllers
         {
             return _context.Usuarios.Any(e => e.Id == id);
         }
-
-
     }
 }
