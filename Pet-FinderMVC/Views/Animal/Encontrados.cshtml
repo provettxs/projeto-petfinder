@@ -1,0 +1,38 @@
+﻿@model IEnumerable<petfinder.Models.Animal>
+
+@{
+    ViewData["Title"] = "Animais Encontrados";
+}
+
+<h2>Animais Encontrados</h2>
+
+@if (!Model.Any())
+{
+    <p>Nenhum animal encontrado foi cadastrado ainda.</p>
+}
+else
+{
+    <div class="row">
+        @foreach (var a in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow">
+                    <img src="/@a.Foto" class="card-img-top" style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title">@a.Nome</h5>
+                        <p class="card-text">
+                            <strong>Raça:</strong> @a.Raca <br />
+                            <strong>Porte:</strong> @a.Porte <br />
+                            <strong>Tipo:</strong> @a.Tipo
+                        </p>
+
+                        <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-primary w-100">
+                            Ver detalhes
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

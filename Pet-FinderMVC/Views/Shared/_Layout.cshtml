@@ -30,8 +30,15 @@
                                 <li class="nav-item">
                                     <a asp-controller="Animal" asp-action="Create" class="nav-link">Cadastrar Animais</a>
                                 </li>
-                            <li><a href="#" class="dropdown-item" data-page="perdidos">Perdidos</a></li>
-                            <li><a href="#" class="dropdown-item" data-page="encontrados">Encontrados</a></li>
+
+                                <li class="nav-item">
+                                    <a asp-controller="Animal" asp-action="Perdidos" class="dropdown-item">Perdidos</a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a asp-controller="Animal" asp-action="Encontrados" class="dropdown-item">Encontrados</a>
+                                </li>
+
                         </ul>
                     </li>
                         <li class="nav-item">

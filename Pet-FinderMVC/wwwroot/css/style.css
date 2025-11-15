@@ -472,17 +472,61 @@ nav a.active::after {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
-/*
-.animal-image {
-    width: 100%;
-    height: 200px;
-    background: linear-gradient(135deg, #3aa931 0%, #2e8a27 100%);
+.card-detalhado {
+    width: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    padding-bottom: 15px;
+    cursor: pointer;
+}
+
+    .card-detalhado .card-img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    .card-detalhado .card-body {
+        padding: 15px 20px;
+    }
+
+    .card-detalhado .card-title a {
+        color: #1e88e5;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .card-detalhado p {
+        margin: 6px 0;
+        font-size: 15px;
+    }
+
+.card-actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 3rem;
-}*/
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+    .card-actions a {
+        font-size: 15px;
+    }
+
+    .card-actions .delete {
+        color: red;
+    }
+
+    .card-actions .edit {
+        color: #ffb200;
+    }
+
+    .card-actions .details {
+        color: #1e88e5;
+    }
+
 
 .animal-foto {
     width: 100%;
@@ -1026,3 +1070,116 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* --- CARD BASE --- */
+.card-detalhado {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    margin: 20px auto;
+    transition: transform .2s ease, box-shadow .2s ease;
+    cursor: pointer;
+}
+
+    .card-detalhado:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+    }
+
+    /* --- IMAGEM DO CARD --- */
+    .card-detalhado .card-img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+    }
+
+    /* --- CONTEÚDO --- */
+    .card-detalhado .card-body {
+        padding: 15px 20px;
+    }
+
+    .card-detalhado .card-title a {
+        color: #1e88e5;
+        font-size: 20px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .card-detalhado p {
+        margin: 6px 0;
+        font-size: 15px;
+    }
+
+/* --- STATUS TAG --- */
+.status-tag {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* --- AÇÕES DO CARD --- */
+.card-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+    .card-actions a {
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .card-actions .delete {
+        color: red;
+    }
+
+    .card-actions .edit {
+        color: #ffb200;
+    }
+
+    .card-actions .details {
+        color: #1e88e5;
+    }
+
+/* ---- RESPONSIVIDADE ---- */
+
+/* Para celulares */
+@media (max-width: 576px) {
+    .card-detalhado {
+        max-width: 95%;
+    }
+
+        .card-detalhado .card-img {
+            height: 200px;
+        }
+
+        .card-detalhado .card-body {
+            padding: 12px 15px;
+        }
+
+        .card-detalhado .card-title a {
+            font-size: 18px;
+        }
+
+    .card-actions {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+
+/* Telas grandes — organizar em grade */
+.animais-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    padding: 10px;
+}
+

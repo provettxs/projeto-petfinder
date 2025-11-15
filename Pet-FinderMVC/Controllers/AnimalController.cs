@@ -245,5 +245,86 @@ namespace petfinder.Controllers
                 animal.Foto = $"imagens/animais/{nomeArquivo}";
             }
         }
+
+        public async Task<IActionResult> GetAnimais()
+        {
+            var animais = await _context.Animais.ToListAsync();
+            return Json(animais);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetPerdidos()
+        {
+            var animais = await _context.Animais
+                .Where(a => a.EstaPerdido)
+                .Select(a => new {
+                    id = a.Id,
+                    nome = a.Nome,
+                    especie = a.Tipo,
+                    porte = a.Porte,
+                    cor = a.Cor,
+                    raca = a.Raca,
+                    idade = a.Idade,
+                    foto = a.Foto,
+                    descricao = a.Descricao,
+                    ultimaLocalizacao = a.UltimaLocalizacao,
+                    dataDesaparecimento = a.DataDesaparecimento,
+                    contato = a.Usuario.Email
+                })
+                .ToListAsync();
+
+            return Json(animais);
+        }
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetEncontrados()
+        {
+            var animais = await _context.Animais
+                .Where(a => !a.EstaPerdido)
+                .Select(a => new {
+                    id = a.Id,
+                    nome = a.Nome,
+                    especie = a.Tipo,
+                    porte = a.Porte,
+                    cor = a.Cor,
+                    raca = a.Raca,
+                    idade = a.Idade,
+                    foto = a.Foto,
+                    descricao = a.Descricao,
+                    localEncontrado = a.UltimaLocalizacao,
+                    dataEncontrado = a.DataDesaparecimento,
+                    contato = a.Usuario.Email
+                })
+                .ToListAsync();
+
+            return Json(animais);
+        }
+
+
+
+
+        public async Task<IActionResult> Perdidos()
+        {
+            var animaisPerdidos = await _context.Animais
+                .Where(a => a.EstaPerdido == true)
+                .ToListAsync();
+
+            return View(animaisPerdidos);
+        }
+
+
+        public async Task<IActionResult> Encontrados()
+        {
+            var animaisEncontrados = await _context.Animais
+                .Where(a => a.EstaPerdido == false)
+                .ToListAsync();
+
+            return View(animaisEncontrados);
+        }
+
+
     }
 }

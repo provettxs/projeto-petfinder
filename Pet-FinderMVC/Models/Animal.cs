@@ -40,6 +40,9 @@ namespace petfinder.Models
         [Required]
         public string Descricao { get; set; } = string.Empty;
 
+        public string Status => EstaPerdido ? "Perdido" : "Encontrado";
+
+
         public bool EstaPerdido { get; set; }
 
         [Display(Name = "Cor Predominante")]

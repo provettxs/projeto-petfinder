@@ -54,7 +54,7 @@ function initializeNavigation() {
     // Itens do submenu "Animais"
     dropdownItems.forEach(item => {
         item.addEventListener('click', function (e) {
-            e.preventDefault();
+            
             const targetPage = this.getAttribute('data-page');
             switchPage(targetPage);
         });
@@ -71,6 +71,11 @@ function switchPage(page) {
     const targetSection = document.getElementById(page);
     if (targetSection) {
         targetSection.classList.add('active');
+    }
+    if (page === 'perdidos' || page === 'encontrados') {
+        // Garantir que os cards sejam carregados/atualizados
+        // Se a página for 'perdidos', carrega 'perdidos', se for 'encontrados', carrega 'encontrados'.
+        loadAnimalCardsByType(page);
     }
 
     // Atualizar cor ativa do menu
@@ -162,58 +167,67 @@ function loadAnimalCardsByType(type) {
 
 function createAnimalCard(animal, type) {
     const card = document.createElement('div');
-    card.className = 'animal-card';
+    card.className = 'animal-card card-detalhado';
     card.setAttribute('data-id', animal.id);
     card.setAttribute('data-type', type);
 
     const statusText = type === 'perdidos' ? 'Perdido' : 'Encontrado';
-    const statusClass = type === 'perdidos' ? 'status-perdido' : 'status-encontrado';
-    const localizacao = type === 'perdidos' ? animal.ultimaLocalizacao : animal.localEncontrado;
-    const data = type === 'perdidos' ? animal.dataDesaparecimento : animal.dataEncontrado;
-    
+    const statusColor = type === 'perdidos' ? 'background:#dc3545' : 'background:#28a745';
+
+    const especie = getEspecie ? getEspecie(animal.especie) : animal.especie;
+    const porte = getPorte ? getPorte(animal.porte) : animal.porte;
 
     const fotoUrl = animal.foto
         ? `/${animal.foto}`
         : '/imagens/sem-foto-animal.png';
 
     card.innerHTML = `
-        <div class="animal-image">
-            <img src="${fotoUrl}" alt="${animal.nome}" class="animal-foto" />
-        </div>
-        <div class="animal-info">
-            <h3>${animal.nome}</h3>
-            <div class="animal-details">
-                <div class="animal-detail">
-                    <i class="fas fa-paw"></i>
-                    <span>${animal.especie}</span>
-                </div>
-                <div class="animal-detail">
-                    <i class="fas fa-ruler-combined"></i>
-                    <span>${animal.porte}</span>
-                </div>
-                <div class="animal-detail">
-                    <i class="fas fa-palette"></i>
-                    <span>${animal.cor}</span>
-                </div>
+        <img src="${fotoUrl}" class="card-img">
+
+        <div class="card-body">
+            <h3 class="card-title"><a href="#">${animal.nome}</a></h3>
+
+            <p><strong>Tipo:</strong> ${especie}</p>
+            <p><strong>Porte:</strong> ${porte}</p>
+            <p><strong>Raça:</strong> ${animal.raca || 'Não informada'}</p>
+            <p><strong>Cor:</strong> ${animal.cor || 'Não informada'}</p>
+            <p><strong>Idade:</strong> ${animal.idade || 'Não informada'}</p>
+
+            ${animal.ultimaLocalizacao || animal.localEncontrado ?
+            `<p><strong>Localização:</strong> ${animal.ultimaLocalizacao || animal.localEncontrado}</p>` : ''}
+
+            ${animal.dataDesaparecimento ?
+            `<p><strong>Data de Desaparecimento:</strong> ${animal.dataDesaparecimento.substring(0, 10)}</p>` : ''}
+
+            ${animal.dataEncontrado ?
+            `<p><strong>Data Encontrado:</strong> ${animal.dataEncontrado.substring(0, 10)}</p>` : ''}
+
+            <p><strong>Descrição:</strong> ${animal.descricao || 'Sem descrição'}</p>
+
+            <p><strong>Status:</strong> 
+                <span class="badge status-tag" style="${statusColor}; padding:6px 10px; border-radius:6px; color:white;">
+                    ${statusText}
+                </span>
+            </p>
+
+            <p><strong>Registrado por:</strong> ${animal.contato || 'Não informado'}</p>
+
+            <div class="card-actions">
+                <a class="details"><i class="fas fa-eye"></i> Detalhes</a>
+                <a class="edit"><i class="fas fa-edit"></i> Editar</a>
+                <a class="delete"><i class="fas fa-trash"></i> Excluir</a>
             </div>
-            <span class="animal-status ${statusClass}">${statusText}</span>
-           <div class="animal-location">
-        <i class="fas fa-map-marker-alt"></i>
-        <span>${localizacao || 'Não informada'}</span> 
-        </div>
-        <div class="animal-date">
-            <i class="fas fa-calendar-alt"></i>
-            <span>${data || 'Não informada'}</span> 
-        </div>
         </div>
     `;
 
-    card.addEventListener('click', function() {
+    // Clique abre o modal, como antes
+    card.addEventListener('click', function () {
         openAnimalModal(animal, type);
     });
 
     return card;
 }
+
 
     // ---- Clicar na logo volta para a página inicial ----
 document.addEventListener('DOMContentLoaded', function () {
