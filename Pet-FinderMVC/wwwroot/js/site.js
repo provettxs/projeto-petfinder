@@ -1,212 +1,153 @@
-
 const animaisData = { perdidos: [], encontrados: [] };
 
-document.addEventListener('DOMContentLoaded', async function () {
+document.addEventListener('DOMContentLoaded', async () => {
     await carregarDadosDosAnimais();
     initializeNavigation();
     initializeButtons();
     initializeModal();
+    initializeLogoRedirect();
     loadAnimalCards();
 });
 
+// 🔹 Carregar dados do servidor
+
 async function carregarDadosDosAnimais() {
     try {
-        const [perdidosRes, encontradosRes] = await Promise.all([
-            fetch('/Animal/GetPerdidos'),
-            fetch('/Animal/GetEncontrados')
-        ]);
+        const rotas = ['/Animal/GetPerdidos', '/Animal/GetEncontrados'];
+        const [perdidosRes, encontradosRes] = await Promise.all(rotas.map(url => fetch(url)));
 
         animaisData.perdidos = await perdidosRes.json();
         animaisData.encontrados = await encontradosRes.json();
-    } catch (erro) {
-        console.error('Erro ao carregar dados dos animais:', erro);
+    } catch (error) {
+        console.error('Erro ao carregar dados dos animais:', error);
     }
 }
 
+// 🔹 Navegação
 
-// Elementos do DOM
-let currentPage = 'home';
-const modal = document.getElementById('animalModal');
-const closeModal = document.querySelector('.close');
-
-
-// ---- Navegação entre páginas ----
 function initializeNavigation() {
-    const navLinks = document.querySelectorAll('.nav-link[data-page]'); // Seleciona apenas links com data-page
-    const dropdownItems = document.querySelectorAll('.dropdown-item');
+    const navLinks = document.querySelectorAll('.nav-link[data-page]');
+    const dropdownItems = document.querySelectorAll('.dropdown-item[data-page]');
 
-    // Links principais (Início, Usuários, etc.)
     navLinks.forEach(link => {
-        link.addEventListener('click', function (e) {
-            const targetPage = this.getAttribute('data-page');
+        link.addEventListener('click', e => {
+            const page = link.dataset.page;
 
-            if (targetPage === "usuarios" || targetPage === "notificacoes") {
-                return; // não intercepta o clique — permite que o link do Razor funcione normalmente
-            }
+            if (page === 'usuarios' || page === 'notificacoes') return;
 
-            // Impede o redirecionamento padrão apenas para as páginas controladas via JS
             e.preventDefault();
-            switchPage(targetPage);
+            switchPage(page);
         });
     });
 
-
-    // Itens do submenu "Animais"
     dropdownItems.forEach(item => {
-        item.addEventListener('click', function (e) {
-            
-            const targetPage = this.getAttribute('data-page');
-            switchPage(targetPage);
-        });
+        item.addEventListener('click', () => switchPage(item.dataset.page));
     });
 }
 
 function switchPage(page) {
-    // Esconder todas as seções
-    document.querySelectorAll('.page-section').forEach(section => {
-        section.classList.remove('active');
-    });
+    document.querySelectorAll('.page-section')
+        .forEach(sec => sec.classList.remove('active'));
 
-    // Mostrar a seção da página selecionada
-    const targetSection = document.getElementById(page);
-    if (targetSection) {
-        targetSection.classList.add('active');
-    }
-    if (page === 'perdidos' || page === 'encontrados') {
-        // Garantir que os cards sejam carregados/atualizados
-        // Se a página for 'perdidos', carrega 'perdidos', se for 'encontrados', carrega 'encontrados'.
+    const section = document.getElementById(page);
+    if (section) section.classList.add('active');
+
+    if (['perdidos', 'encontrados'].includes(page)) {
         loadAnimalCardsByType(page);
     }
 
-    // Atualizar cor ativa do menu
-    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
 
-    // Caso a aba venha do submenu "Animais"
-    if (page === 'perdidos' || page === 'encontrados') {
-        const animaisLink = document.querySelector('.dropdown > .nav-link');
-        if (animaisLink) {
-            animaisLink.classList.add('active');
-        }
-    } else {
-        const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
-        if (activeLink) {
-            activeLink.classList.add('active');
-        }
+    const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+    if (activeLink) activeLink.classList.add('active');
+
+    if (['perdidos', 'encontrados'].includes(page)) {
+        const animaisMenu = document.querySelector('.dropdown > .nav-link');
+        if (animaisMenu) animaisMenu.classList.add('active');
     }
-
-    currentPage = page;
 }
 
-// ---- Inicializar botões ----
+// 🔹 Botões
 function initializeButtons() {
-    const loginBtn = document.getElementById('loginBtn');
-    const registerBtn = document.getElementById('registerBtn');
+    const btnActions = [
+        { id: 'registerBtn', action: () => alert('Redirecionando para cadastro...') },
+        { id: 'learnMoreBtn', action: () => alert('Redirecionando para página sobre...') },
+        { id: 'recentCasesBtn', action: () => switchPage('perdidos') }
+    ];
+
+    btnActions.forEach(({ id, action }) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', action);
+    });
+
     const searchBtn = document.getElementById('searchBtn');
     const searchInput = document.getElementById('searchInput');
-    const learnMoreBtn = document.getElementById('learnMoreBtn');
-    const recentCasesBtn = document.getElementById('recentCasesBtn');
-    const ctaBtn = document.getElementById('ctaBtn');
 
-    
-    if (registerBtn) registerBtn.addEventListener('click', () => alert('Redirecionando para a página de cadastro...'));
-
-    if (searchBtn) {
-        searchBtn.addEventListener('click', performSearch);
-    }
-
+    if (searchBtn) searchBtn.addEventListener('click', performSearch);
     if (searchInput) {
-        searchInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                performSearch();
-            }
+        searchInput.addEventListener('keypress', e => {
+            if (e.key === 'Enter') performSearch();
         });
     }
-
-    if (learnMoreBtn) {
-        learnMoreBtn.addEventListener('click', () => alert('Redirecionando para a página sobre o projeto...'));
-    }
-
-    if (recentCasesBtn) {
-        recentCasesBtn.addEventListener('click', () => switchPage('perdidos'));
-    }
-
-    if (ctaBtn) {
-        ctaBtn.addEventListener('click', () => alert('Redirecionando para a página de cadastro...'));
-    }
 }
 
-// ---- Busca ----
+// 🔹 Busca
+
 function performSearch() {
-    const searchInput = document.getElementById('searchInput');
-    const searchTerm = searchInput ? searchInput.value.trim() : '';
-    if (searchTerm !== '') {
-        alert(`Buscando por: ${searchTerm}`);
-        // Aqui entrará a lógica de busca real futuramente
+    const input = document.getElementById('searchInput');
+    const termo = input?.value.trim();
+
+    if (termo) {
+        alert(`Buscando por: ${termo}`);
     }
 }
 
-// ---- Carregar cards de animais ----
+// 🔹 Cards de animais
+
 function loadAnimalCards() {
-    loadAnimalCardsByType('perdidos');
-    loadAnimalCardsByType('encontrados');
+    ['perdidos', 'encontrados'].forEach(loadAnimalCardsByType);
 }
 
 function loadAnimalCardsByType(type) {
     const grid = document.getElementById(`${type}Grid`);
-    const animais = animaisData[type];
-
     if (!grid) return;
 
     grid.innerHTML = '';
 
-    animais.forEach(animal => {
-        const card = createAnimalCard(animal, type);
-        grid.appendChild(card);
+    animaisData[type].forEach(animal => {
+        grid.appendChild(createAnimalCard(animal, type));
     });
 }
 
 function createAnimalCard(animal, type) {
     const card = document.createElement('div');
     card.className = 'animal-card card-detalhado';
-    card.setAttribute('data-id', animal.id);
-    card.setAttribute('data-type', type);
 
-    const statusText = type === 'perdidos' ? 'Perdido' : 'Encontrado';
-    const statusColor = type === 'perdidos' ? 'background:#dc3545' : 'background:#28a745';
+    const status = {
+        text: type === 'perdidos' ? 'Perdido' : 'Encontrado',
+        color: type === 'perdidos' ? '#dc3545' : '#28a745'
+    };
 
-   
-
-    const fotoUrl = animal.foto
-        ? `/${animal.foto}`
-        : '/imagens/sem-foto-animal.png';
+    const foto = animal.foto ? `/${animal.foto}` : '/imagens/sem-foto-animal.png';
 
     card.innerHTML = `
-        <img src="${fotoUrl}" class="card-img">
-
+        <img src="${foto}" class="card-img">
         <div class="card-body">
-            <h3 class="card-title"><a href="#">${animal.nome}</a></h3>
+            <h3 class="card-title">${animal.nome}</h3>
 
-            <p><strong>Tipo:</strong> ${especie}</p>
-            <p><strong>Porte:</strong> ${porte}</p>
+            <p><strong>Tipo:</strong> ${animal.especie}</p>
+            <p><strong>Porte:</strong> ${animal.porte}</p>
             <p><strong>Raça:</strong> ${animal.raca || 'Não informada'}</p>
             <p><strong>Cor:</strong> ${animal.cor || 'Não informada'}</p>
             <p><strong>Idade:</strong> ${animal.idade || 'Não informada'}</p>
 
-            ${animal.ultimaLocalizacao || animal.localEncontrado ?
-            `<p><strong>Localização:</strong> ${animal.ultimaLocalizacao || animal.localEncontrado}</p>` : ''}
-
-            ${animal.dataDesaparecimento ?
-            `<p><strong>Data de Desaparecimento:</strong> ${animal.dataDesaparecimento.substring(0, 10)}</p>` : ''}
-
-            ${animal.dataEncontrado ?
-            `<p><strong>Data Encontrado:</strong> ${animal.dataEncontrado.substring(0, 10)}</p>` : ''}
+            ${montarLocalizacao(animal)}
+            ${montarDatas(animal, type)}
 
             <p><strong>Descrição:</strong> ${animal.descricao || 'Sem descrição'}</p>
 
             <p><strong>Status:</strong> 
-                <span class="badge status-tag" style="${statusColor}; padding:6px 10px; border-radius:6px; color:white;">
-                    ${statusText}
-                </span>
+                <span class="badge status-tag" style="background:${status.color}">${status.text}</span>
             </p>
 
             <p><strong>Registrado por:</strong> ${animal.contato || 'Não informado'}</p>
@@ -219,64 +160,66 @@ function createAnimalCard(animal, type) {
         </div>
     `;
 
-    // Clique abre o modal, como antes
-    card.addEventListener('click', function () {
-        openAnimalModal(animal, type);
-    });
+    card.addEventListener('click', () => openAnimalModal(animal, type));
 
     return card;
 }
 
+function montarLocalizacao(animal) {
+    const local = animal.ultimaLocalizacao || animal.localEncontrado;
+    return local ? `<p><strong>Localização:</strong> ${local}</p>` : '';
+}
 
-    // ---- Clicar na logo volta para a página inicial ----
-document.addEventListener('DOMContentLoaded', function () {
-    const logoLink = document.querySelector('.logo');
-    if (logoLink) {
-        logoLink.addEventListener('click', function (e) {
+function montarDatas(animal, type) {
+    const data = type === 'perdidos' ? animal.dataDesaparecimento : animal.dataEncontrado;
+    if (!data) return '';
+
+    const label = type === 'perdidos' ? 'Data de Desaparecimento' : 'Data Encontrado';
+    return `<p><strong>${label}:</strong> ${data.substring(0, 10)}</p>`;
+}
+
+// 🔹 Logo → Home
+
+function initializeLogoRedirect() {
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        logo.addEventListener('click', e => {
             e.preventDefault();
-            // Redireciona para a rota principal (Home/Index)
             window.location.href = '/';
         });
     }
-});
+}
 
-// ---- Modal ----
+// 🔹 Modal
+
 function initializeModal() {
-    if (!modal || !closeModal) return;
+    const modal = document.getElementById('animalModal');
+    const close = document.querySelector('.close');
+    if (!modal || !close) return;
 
-    closeModal.addEventListener('click', function() {
-        modal.style.display = 'none';
-    });
-
-    window.addEventListener('click', function(e) {
-        if (e.target === modal) {
-            modal.style.display = 'none';
-        }
+    close.addEventListener('click', () => modal.style.display = 'none');
+    window.addEventListener('click', e => {
+        if (e.target === modal) modal.style.display = 'none';
     });
 }
 
 function openAnimalModal(animal, type) {
     const modalBody = document.getElementById('modalBody');
-    if (!modalBody) return;
+    const modal = document.getElementById('animalModal');
+    if (!modalBody || !modal) return;
 
-    const statusText = type === 'perdidos' ? 'Perdido' : 'Encontrado';
-    const localizacao = type === 'perdidos' ? animal.ultimaLocalizacao : animal.localEncontrado;
+    const foto = animal.foto ? `/${animal.foto}` : '/imagens/sem-foto-animal.png';
+    const status = type === 'perdidos' ? 'Perdido' : 'Encontrado';
+    const local = type === 'perdidos' ? animal.ultimaLocalizacao : animal.localEncontrado;
     const data = type === 'perdidos' ? animal.dataDesaparecimento : animal.dataEncontrado;
-    const dataLabel = type === 'perdidos' ? 'Desaparecimento' : 'Encontrado';
-    const fotoUrl = animal.foto ? `/${animal.foto}` : '/imagens/sem-foto-animal.png';
 
     modalBody.innerHTML = `
         <h2>${animal.nome}</h2>
-        <div style="display: flex; align-items: center; gap: 15px; margin: 20px 0;">
-            <img src="${fotoUrl}" alt="${animal.nome}"
-                style="width: 120px; height: 120px; border-radius: 10px; object-fit: cover; box-shadow: 0 0 8px rgba(0,0,0,0.15);">
-
+        <div class="modal-animal-container">
+            <img src="${foto}" alt="${animal.nome}" class="modal-img">
             <div>
-            <div>
-                <span class="animal-status ${type === 'perdidos' ? 'status-perdido' : 'status-encontrado'}" style="font-size: 1rem;">
-                    ${statusText}
-                </span>
-                <p style="margin-top: 10px; color: var(--gray-color);">${animal.descricao}</p>
+                <span class="animal-status status-${type}">${status}</span>
+                <p>${animal.descricao}</p>
             </div>
         </div>
         <div class="modal-animal-details">
@@ -285,98 +228,143 @@ function openAnimalModal(animal, type) {
             <p><strong>Porte:</strong> ${animal.porte}</p>
             <p><strong>Cor:</strong> ${animal.cor}</p>
             <p><strong>Idade:</strong> ${animal.idade}</p>
-            <p><strong>Local:</strong> ${localizacao || 'Não informada'}</p>
-            <p><strong>Data do ${dataLabel}:</strong> ${data}</p>
+            <p><strong>Local:</strong> ${local || 'Não informado'}</p>
+            <p><strong>Data:</strong> ${data || 'Não informada'}</p>
             <p><strong>Contato:</strong> ${animal.contato}</p>
         </div>
     `;
 
     modal.style.display = 'block';
 }
-document.addEventListener("DOMContentLoaded", function () {
+
+// Módulo de Geolocalização
+
+(function initGeolocationModule() {
     const btn = document.getElementById("btnLocalizar");
     const enderecoInput = document.getElementById("UltimaLocalizacaoInput");
     const latInput = document.getElementById("Latitude");
     const lngInput = document.getElementById("Longitude");
 
-    // Verificação de segurança (mantida para garantir que os elementos existem)
     if (!btn || !enderecoInput || !latInput || !lngInput) {
-        console.warn("Elemento(s) de localização não encontrado(s). Verifique os IDs.");
-        if(btn) btn.disabled = true;
-        return; 
+        console.warn("Geolocation: elemento(s) não encontrado(s). Verifique os IDs: btnLocalizar, UltimaLocalizacaoInput, Latitude, Longitude");
+        if (btn) btn.disabled = true;
+        return;
     }
 
-    btn.addEventListener("click", function () {
-        if (navigator.geolocation) {
-            btn.textContent = "Obtendo localização...";
-            btn.disabled = true;
+    btn.addEventListener("click", async function () {
+        if (!('geolocation' in navigator)) {
+            alert("Geolocalização não suportada pelo navegador.");
+            return;
+        }
 
-            navigator.geolocation.getCurrentPosition(
-                function (pos) {
-                    const lat = pos.coords.latitude;
-                    const lng = pos.coords.longitude;
+        // UI feedback inicial
+        btn.disabled = true;
+        const originalText = btn.textContent;
+        btn.textContent = "Obtendo localização…";
 
-                    latInput.value = lat;
-                    lngInput.value = lng;
+        try {
+            const { latitude, longitude } = await getCurrentPositionAsync({ enableHighAccuracy: true, timeout: 10000 });
+            latInput.value = latitude;
+            lngInput.value = longitude;
 
-                    // Chamada à API de geocodificação reversa do OpenStreetMap (Nominatim)
-                    const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`;
-
-                    fetch(url)
-                        .then(response => response.json())
-                        .then(data => {
-                            
-                            // 🚀 INÍCIO DA NOVA LÓGICA PARA ENDEREÇO CURTO
-                            const address = data.address;
-                            
-                            // Extrai componentes-chave, usando string vazia como fallback
-                            const rua = address.road || '';
-                            const numero = address.house_number ? `, N° ${address.house_number}` : '';
-                            const bairro = address.suburb || address.neighbourhood || '';
-                            const cidade = address.city || address.town || address.village || '';
-                            const estado = address.state || '';
-                            
-                            // Monta a string principal: Rua e Número
-                            let enderecoCurto = `${rua}${numero}`;
-                            
-                            // Adiciona bairro, cidade e estado se a rua foi encontrada, evitando duplicatas
-                            if (rua) {
-                                let partesAdicionais = [];
-                                if (bairro) partesAdicionais.push(bairro);
-                                if (cidade && cidade !== bairro) partesAdicionais.push(cidade);
-                                if (estado && estado !== cidade) partesAdicionais.push(estado);
-                                
-                                if (partesAdicionais.length > 0) {
-                                    enderecoCurto += `, ${partesAdicionais.join(', ')}`;
-                                }
-                            }
-                            
-                            // Fallback: Se o endereço curto ainda estiver vazio, usa o display_name (longo)
-                            const enderecoFinal = enderecoCurto.trim() || data.display_name || `Lat: ${lat}, Lng: ${lng}`;
-                            // 🚀 FIM DA NOVA LÓGICA
-
-                            enderecoInput.value = enderecoFinal;
-                            btn.textContent = "✅ Localização Obtida";
-                        })
-                        .catch(err => {
-                            console.error("Erro ao buscar endereço:", err);
-                            // Se falhar, usa as coordenadas no campo de endereço
-                            enderecoInput.value = `Não foi possível obter o endereço. Coordenadas: ${lat}, ${lng}`;
-                            btn.textContent = "❌ Erro ao buscar endereço";
-                        })
-                        .finally(() => {
-                            btn.disabled = false;
-                        });
-                },
-                function (err) {
-                    alert("Erro ao obter localização: " + err.message);
-                    btn.textContent = "📍 Obter minha localização";
-                    btn.disabled = false;
-                },
-                { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
-            );
-        } else {
-            alert("Seu navegador não suporta geolocalização.");
+            // tenta obter endereço via reverse geocoding
+            const endereco = await reverseGeocodeWithTimeout(latitude, longitude, 10000);
+            enderecoInput.value = endereco;
+            btn.textContent = "✅ Localização obtida";
+        } catch (err) {
+            console.error("Geolocation error:", err);
+            handleGeolocationError(err, btn, originalText, enderecoInput, latInput, lngInput);
+        } finally {
+            // reabilita depois de curto intervalo para evitar cliques repetidos imediatos
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }, 1200);
         }
     });
-});
+
+    // ------------ Helpers ------------
+    function getCurrentPositionAsync(options = {}) {
+        return new Promise((resolve, reject) => {
+            const success = pos => resolve({
+                latitude: pos.coords.latitude,
+                longitude: pos.coords.longitude
+            });
+            const failure = err => reject(err);
+            navigator.geolocation.getCurrentPosition(success, failure, options);
+        });
+    }
+
+    async function reverseGeocodeWithTimeout(lat, lon, timeoutMs = 10000) {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), timeoutMs);
+
+        // Nominatim URL (uso padrão; não exponha chaves aqui)
+        const url = `https://nominatim.openstreetmap.org/reverse?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&format=json&addressdetails=1`;
+
+        try {
+            const res = await fetch(url, {
+                method: 'GET',
+                signal: controller.signal,
+                headers: {
+                    'Accept': 'application/json'
+                    // NOTE: can't set User-Agent from browser; Nominatim tolera requisições com Referer
+                }
+            });
+
+            clearTimeout(id);
+
+            if (!res.ok) {
+                throw new Error(`Reverse geocode failed (status ${res.status})`);
+            }
+
+            const data = await res.json();
+
+            // Extrai endereço curto (mesma lógica que você já tinha, mas aqui garantimos fallback)
+            const address = data.address || {};
+            const rua = address.road || '';
+            const numero = address.house_number ? `, N° ${address.house_number}` : '';
+            const bairro = address.suburb || address.neighbourhood || '';
+            const cidade = address.city || address.town || address.village || '';
+            const estado = address.state || '';
+
+            let enderecoCurto = `${rua}${numero}`.trim();
+            if (rua) {
+                const adicionais = [];
+                if (bairro) adicionais.push(bairro);
+                if (cidade && cidade !== bairro) adicionais.push(cidade);
+                if (estado && estado !== cidade) adicionais.push(estado);
+                if (adicionais.length) enderecoCurto += `, ${adicionais.join(', ')}`;
+            }
+
+            const final = enderecoCurto || data.display_name || `Lat: ${lat}, Lng: ${lon}`;
+            return final;
+        } catch (err) {
+            clearTimeout(id);
+            // Se abort (timeout), lança com propriedade para o handler distinguir
+            if (err.name === 'AbortError') throw new Error('timeout');
+            throw err;
+        }
+    }
+
+    function handleGeolocationError(err, btn, originalText, enderecoInput, latInput, lngInput) {
+        // Mensagens amigáveis ao usuário
+        if (err.code === 1 || err.message?.toLowerCase().includes('permission')) {
+            alert("Permissão negada para localização. Permita a localização nas configurações do navegador e tente novamente.");
+        } else if (err.code === 2) {
+            alert("Posição não disponível. Verifique o sinal de GPS / redes.");
+        } else if (err.code === 3 || err.message === 'timeout') {
+            alert("Tempo esgotado ao obter localização. Tente novamente (ou aumente o timeout).");
+        } else {
+            // erro de fetch, CORS, rede, etc.
+            alert("Falha ao obter endereço por geocodificação reversa. Verifique a conexão ou tente novamente.");
+        }
+
+        // Opcional: preencher campos com coordenadas ou mensagem de fallback
+        if (!latInput.value || !lngInput.value) {
+            latInput.value = latInput.value || '';
+            lngInput.value = lngInput.value || '';
+        }
+        enderecoInput.value = enderecoInput.value || 'Não foi possível obter o endereço';
+    }
+})();

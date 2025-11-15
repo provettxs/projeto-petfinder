@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
 
@@ -18,139 +13,107 @@ namespace petfinder.Controllers
             _context = context;
         }
 
-        // GET: Localizacao
+        // LISTAR
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Localizacoes.ToListAsync());
+            var localizacoes = await _context.Localizacoes.ToListAsync();
+            return View(localizacoes);
         }
 
-        // GET: Localizacao/Details/5
-        public async Task<IActionResult> Details(int? id)
+        // DETALHES
+        public async Task<IActionResult> Details(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var localizacao = await _context.Localizacoes
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (localizacao == null)
-            {
-                return NotFound();
-            }
+            var localizacao = await ObterLocalizacao(id);
+            if (localizacao == null) return NotFound();
 
             return View(localizacao);
         }
 
-        // GET: Localizacao/Create
-        public IActionResult Create()
-        {
-            return View();
-        }
+        // CRIAR (GET)
+        public IActionResult Create() => View();
 
-        // POST: Localizacao/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        // CRIAR (POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Endereco,Latitude,Longitude")] Localizacao localizacao)
+        public async Task<IActionResult> Create(Localizacao localizacao)
         {
-            if (ModelState.IsValid)
-            {
-                _context.Add(localizacao);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            return View(localizacao);
-        }
+            if (!ModelState.IsValid)
+                return View(localizacao);
 
-        // GET: Localizacao/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var localizacao = await _context.Localizacoes.FindAsync(id);
-            if (localizacao == null)
-            {
-                return NotFound();
-            }
-            return View(localizacao);
-        }
-
-        // POST: Localizacao/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Endereco,Latitude,Longitude")] Localizacao localizacao)
-        {
-            if (id != localizacao.Id)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(localizacao);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!LocalizacaoExists(localizacao.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            return View(localizacao);
-        }
-
-        // GET: Localizacao/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var localizacao = await _context.Localizacoes
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (localizacao == null)
-            {
-                return NotFound();
-            }
-
-            return View(localizacao);
-        }
-
-        // POST: Localizacao/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var localizacao = await _context.Localizacoes.FindAsync(id);
-            if (localizacao != null)
-            {
-                _context.Localizacoes.Remove(localizacao);
-            }
-
+            _context.Add(localizacao);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool LocalizacaoExists(int id)
+        // EDITAR (GET)
+        public async Task<IActionResult> Edit(int id)
         {
-            return _context.Localizacoes.Any(e => e.Id == id);
+            var localizacao = await ObterLocalizacao(id);
+            if (localizacao == null) return NotFound();
+
+            return View(localizacao);
+        }
+
+        // EDITAR (POST)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, Localizacao localizacao)
+        {
+            if (id != localizacao.Id)
+                return NotFound();
+
+            if (!ModelState.IsValid)
+                return View(localizacao);
+
+            try
+            {
+                _context.Update(localizacao);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!await LocalizacaoExists(id))
+                    return NotFound();
+                throw;
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // DELETAR (GET)
+        public async Task<IActionResult> Delete(int id)
+        {
+            var localizacao = await ObterLocalizacao(id);
+            if (localizacao == null) return NotFound();
+
+            return View(localizacao);
+        }
+
+        // DELETAR (POST)
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var localizacao = await ObterLocalizacao(id);
+            if (localizacao != null)
+            {
+                _context.Localizacoes.Remove(localizacao);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // MÉTODOS AUXILIARES ------------------------------------
+
+        private async Task<Localizacao?> ObterLocalizacao(int id)
+        {
+            return await _context.Localizacoes.FirstOrDefaultAsync(l => l.Id == id);
+        }
+
+        private async Task<bool> LocalizacaoExists(int id)
+        {
+            return await _context.Localizacoes.AnyAsync(e => e.Id == id);
         }
     }
 }

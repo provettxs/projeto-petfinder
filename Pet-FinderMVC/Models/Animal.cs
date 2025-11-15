@@ -6,7 +6,7 @@ namespace petfinder.Models
 {
     public enum TipoAnimal
     {
-        Cachorro, Gato, Outro
+        Cachorro, Gato, Outros
     }
     public enum PorteAnimal
     {
@@ -40,10 +40,9 @@ namespace petfinder.Models
         [Required]
         public string Descricao { get; set; } = string.Empty;
 
-        public string Status => EstaPerdido ? "Perdido" : "Encontrado";
-
-
         public bool EstaPerdido { get; set; }
+
+        public string Status => EstaPerdido ? "Perdido" : "Encontrado";
 
         [Display(Name = "Cor Predominante")]
         public string Cor { get; set; } = string.Empty;

@@ -1,41 +1,61 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
 
 namespace petfinder.Controllers
 {
-    public class RegistrosController(AppDbContext context) : Controller
+    public class RegistrosController : Controller
     {
-        private readonly AppDbContext _context = context;
+        private readonly AppDbContext _context;
+
+        public RegistrosController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        // Helper: Carrega dropdowns usados no Create e Edit
+        private void CarregarSelectLists(Registro? registro = null)
+        {
+            ViewData["TipoUsuario"] = new SelectList(
+                Enum.GetValues(typeof(TipoUsuario)));
+
+            ViewData["AnimalId"] = new SelectList(
+                _context.Animais.OrderBy(a => a.Nome),
+                "Id",
+                "Nome",
+                registro?.AnimalId);
+
+            ViewData["LocalizacaoId"] = new SelectList(
+                _context.Localizacoes.OrderBy(l => l.Endereco),
+                "Id",
+                "Endereco",
+                registro?.LocalizacaoId);
+        }
 
         // GET: Registros
         public async Task<IActionResult> Index()
         {
-            var appDbContext = _context.Registros.Include(r => r.Animal).Include(r => r.Localizacao);
-            return View(await appDbContext.ToListAsync());
+            var registros = await _context.Registros
+                .Include(r => r.Animal)
+                .Include(r => r.Localizacao)
+                .OrderByDescending(r => r.DataHora)
+                .ToListAsync();
+
+            return View(registros);
         }
 
         // GET: Registros/Details/5
         public async Task<IActionResult> Details(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var registro = await _context.Registros
                 .Include(r => r.Animal)
                 .Include(r => r.Localizacao)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (registro == null)
-            {
-                return NotFound();
-            }
+
+            if (registro == null) return NotFound();
 
             return View(registro);
         }
@@ -43,115 +63,91 @@ namespace petfinder.Controllers
         // GET: Registros/Create
         public IActionResult Create()
         {
-            ViewData["TipoUsuario"] = new SelectList(Enum.GetValues(typeof(TipoUsuario)));
-            ViewData["AnimalId"] = new SelectList(_context.Animais, "Id", "Id");
-            ViewData["LocalizacaoId"] = new SelectList(_context.Localizacoes, "Id", "Id");
+            CarregarSelectLists();
             return View();
         }
 
         // POST: Registros/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Tipo,Status,DataHora,AnimalId,LocalizacaoId")] Registro registro)
+        public async Task<IActionResult> Create(Registro registro)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                _context.Add(registro);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                CarregarSelectLists(registro);
+                return View(registro);
             }
-            ViewData["AnimalId"] = new SelectList(_context.Animais, "Id", "Id", registro.AnimalId);
-            ViewData["LocalizacaoId"] = new SelectList(_context.Localizacoes, "Id", "Id", registro.LocalizacaoId);
-            return View(registro);
+
+            _context.Add(registro);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Registros/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var registro = await _context.Registros.FindAsync(id);
-            if (registro == null)
-            {
-                return NotFound();
-            }
-            ViewData["AnimalId"] = new SelectList(_context.Animais, "Id", "Id", registro.AnimalId);
-            ViewData["LocalizacaoId"] = new SelectList(_context.Localizacoes, "Id", "Id", registro.LocalizacaoId);
+            if (registro == null) return NotFound();
+
+            CarregarSelectLists(registro);
             return View(registro);
         }
 
         // POST: Registros/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Tipo,Status,DataHora,AnimalId,LocalizacaoId")] Registro registro)
+        public async Task<IActionResult> Edit(int id, Registro registro)
         {
-            if (id != registro.Id)
+            if (id != registro.Id) return NotFound();
+
+            if (!ModelState.IsValid)
             {
-                return NotFound();
+                CarregarSelectLists(registro);
+                return View(registro);
             }
 
-            if (ModelState.IsValid)
+            try
             {
-                try
-                {
-                    _context.Update(registro);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!RegistroExists(registro.Id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                _context.Update(registro);
+                await _context.SaveChangesAsync();
             }
-            ViewData["AnimalId"] = new SelectList(_context.Animais, "Id", "Id", registro.AnimalId);
-            ViewData["LocalizacaoId"] = new SelectList(_context.Localizacoes, "Id", "Id", registro.LocalizacaoId);
-            return View(registro);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!RegistroExists(registro.Id))
+                    return NotFound();
+
+                throw;
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: Registros/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            if (id == null) return NotFound();
 
             var registro = await _context.Registros
                 .Include(r => r.Animal)
                 .Include(r => r.Localizacao)
                 .FirstOrDefaultAsync(m => m.Id == id);
-            if (registro == null)
-            {
-                return NotFound();
-            }
+
+            if (registro == null) return NotFound();
 
             return View(registro);
         }
 
-        // POST: Registros/Delete/5
+        // POST: Registros/Delete
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var registro = await _context.Registros.FindAsync(id);
+
             if (registro != null)
-            {
                 _context.Registros.Remove(registro);
-            }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));

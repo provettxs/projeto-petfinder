@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Identity;
-using petfinder.Filters;
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
 
@@ -15,52 +13,56 @@ namespace petfinder.Controllers
             _context = context;
         }
 
-        // GET: Usuarios
+        // LISTAGEM
+        
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Usuarios.ToListAsync());
+            var usuarios = await _context.Usuarios.ToListAsync();
+            return View(usuarios);
         }
 
-        // GET: Usuarios/Create
+        // CREATE (GET)
+      
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Usuarios/Create
+        // CREATE (POST)
+     
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Usuario usuario)
         {
-            string email = usuario.Email?.ToString() ?? "";
-
-            if (_context.Usuarios.Any(u => u.Email == email))
-                ModelState.AddModelError("Email", "Esse email já está cadastrado.");
-
-            if (ModelState.IsValid)
+            if (_context.Usuarios.Any(u => u.Email == usuario.Email))
             {
-                usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
-                _context.Add(usuario);
-                await _context.SaveChangesAsync();
-
-                // já loga o usuário ao cadastrar
-               
-                HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
-                HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
-
-                return RedirectToAction("Index", "Home");
+                ModelState.AddModelError("Email", "Esse email já está cadastrado.");
             }
 
-            return View(usuario);
+            if (!ModelState.IsValid)
+                return View(usuario);
+
+            // Hash da senha
+            usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
+
+            _context.Add(usuario);
+            await _context.SaveChangesAsync();
+
+            // Login automático
+            HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
+            HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
+
+            return RedirectToAction("Index", "Home");
         }
 
-        // GET: Login
+        // LOGIN (GET)
+
         public IActionResult Login()
         {
             return View();
         }
 
-      
+        // LOGIN (POST)
 
         [HttpPost]
         public async Task<IActionResult> Login(string email, string senha)
@@ -77,13 +79,11 @@ namespace petfinder.Controllers
                 return View();
             }
 
-            // SALVA NA SESSÃO
-            HttpContext.Session.SetString("UsuarioEmail", usuario.Email ??"");
+            HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
             HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
 
             return RedirectToAction("Index", "Home");
         }
-
 
         // LOGOUT
 
@@ -94,19 +94,21 @@ namespace petfinder.Controllers
             return RedirectToAction("Login");
         }
 
-        // -------------------------------------------
-        // CRUD padrão (Edit, Details, Delete)
-        // -------------------------------------------
-
+        // DETAILS
+      
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null) return NotFound();
 
-            var usuario = await _context.Usuarios.FirstOrDefaultAsync(m => m.Id == id);
+            var usuario = await _context.Usuarios
+                .FirstOrDefaultAsync(m => m.Id == id);
+
             if (usuario == null) return NotFound();
 
             return View(usuario);
         }
+
+        // EDIT (GET)
 
         public async Task<IActionResult> Edit(int? id)
         {
@@ -118,43 +120,47 @@ namespace petfinder.Controllers
             return View(usuario);
         }
 
+        // EDIT (POST)
+      
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Usuario usuario)
         {
             if (id != usuario.Id) return NotFound();
 
-            var usuarioDb = await _context.Usuarios.AsNoTracking()
-                                                   .FirstOrDefaultAsync(u => u.Id == id);
+            var usuarioDb = await _context.Usuarios
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Id == id);
 
             if (usuarioDb == null) return NotFound();
 
-            // Se a senha mudou, re-hash
+            // Se a senha foi alterada, gerar hash novamente
             if (usuario.Senha != usuarioDb.Senha)
             {
                 usuario.Senha = BCrypt.Net.BCrypt.HashPassword(usuario.Senha);
             }
 
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
+                return View(usuario);
+
+            try
             {
-                try
-                {
-                    _context.Update(usuario);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!UsuarioExists(usuario.Id))
-                        return NotFound();
-                    else
-                        throw;
-                }
-                return RedirectToAction(nameof(Index));
+                _context.Update(usuario);
+                await _context.SaveChangesAsync();
             }
-            return View(usuario);
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!UsuarioExists(usuario.Id))
+                    return NotFound();
+
+                throw;
+            }
+
+            return RedirectToAction(nameof(Index));
         }
 
-
+        // DELETE (GET)
+  
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -165,19 +171,25 @@ namespace petfinder.Controllers
             return View(usuario);
         }
 
+        // DELETE (POST)
+
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var usuario = await _context.Usuarios.FindAsync(id);
+
             if (usuario != null)
             {
                 _context.Usuarios.Remove(usuario);
                 await _context.SaveChangesAsync();
             }
+
             return RedirectToAction(nameof(Index));
         }
 
+        // METODO AUXILIAR
+        
         private bool UsuarioExists(int id)
         {
             return _context.Usuarios.Any(e => e.Id == id);
