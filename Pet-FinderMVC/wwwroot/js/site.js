@@ -174,8 +174,7 @@ function createAnimalCard(animal, type) {
     const statusText = type === 'perdidos' ? 'Perdido' : 'Encontrado';
     const statusColor = type === 'perdidos' ? 'background:#dc3545' : 'background:#28a745';
 
-    const especie = getEspecie ? getEspecie(animal.especie) : animal.especie;
-    const porte = getPorte ? getPorte(animal.porte) : animal.porte;
+   
 
     const fotoUrl = animal.foto
         ? `/${animal.foto}`
