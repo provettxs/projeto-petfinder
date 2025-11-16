@@ -72,13 +72,50 @@ function initializeButtons() {
     const btnActions = [
         { id: 'registerBtn', action: () => alert('Redirecionando para cadastro...') },
         { id: 'learnMoreBtn', action: () => alert('Redirecionando para página sobre...') },
-        { id: 'recentCasesBtn', action: () => switchPage('perdidos') }
+        { id: 'recentCasesBtn', action: () => window.location.href = '/Animal/Index' }
     ];
 
     btnActions.forEach(({ id, action }) => {
         const btn = document.getElementById(id);
         if (btn) btn.addEventListener('click', action);
     });
+
+    const saibaMaisBtn = document.getElementById('saibaMaisBtn');
+
+    if (saibaMaisBtn) {
+        saibaMaisBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            scrollToSmoothly(document.getElementById("featuresSection"), 800);
+        });
+    }
+
+    // Função de rolagem suave customizada
+    function scrollToSmoothly(target, duration) {
+        const targetY = target.getBoundingClientRect().top + window.pageYOffset;
+        const startY = window.pageYOffset;
+        const diff = targetY - startY;
+        let start;
+
+        function step(timestamp) {
+            if (!start) start = timestamp;
+            const time = timestamp - start;
+            const percent = Math.min(time / duration, 1);
+
+            window.scrollTo(0, startY + diff * easeInOutQuad(percent));
+
+            if (time < duration) {
+                requestAnimationFrame(step);
+            }
+        }
+
+        requestAnimationFrame(step);
+    }
+
+    // Curva de aceleração suave
+    function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    }
+
 
     const searchBtn = document.getElementById('searchBtn');
     const searchInput = document.getElementById('searchInput');
@@ -91,16 +128,48 @@ function initializeButtons() {
     }
 }
 
+const footerPerdidos = document.getElementById('footerPerdidos');
+const footerEncontrados = document.getElementById('footerEncontrados');
+
+if (footerPerdidos) {
+    footerPerdidos.addEventListener('click', () => {
+        window.location.href = '/Animal/Perdidos';
+    });
+}
+
+if (footerEncontrados) {
+    footerEncontrados.addEventListener('click', () => {
+        window.location.href = '/Animal/Encontrados';
+    });
+}
+
 // 🔹 Busca
 
 function performSearch() {
     const input = document.getElementById('searchInput');
-    const termo = input?.value.trim();
+    const termo = input?.value.trim().toLowerCase();
 
-    if (termo) {
-        alert(`Buscando por: ${termo}`);
+    if (!termo) return;
+
+    // Junta todos os animais registrados
+    const todosAnimais = [...animaisData.perdidos, ...animaisData.encontrados];
+
+    // Verifica se o nome existe
+    const existe = todosAnimais.some(animal =>
+        animal.nome?.toLowerCase() === termo
+    );
+
+    if (existe) {
+        // Redireciona para página principal dos animais
+        window.location.href = "/Animal/Index";
+    } else {
+        // Abre o modal de erro
+        abrirModalBuscaErro(
+            "Nome de animal digitado não registrado ainda. Digite um nome de animal válido que já foi registrado."
+        );
     }
 }
+
 
 // 🔹 Cards de animais
 
@@ -235,6 +304,28 @@ function openAnimalModal(animal, type) {
     `;
 
     modal.style.display = 'block';
+}
+
+// 🔹 Modal de Erro da Pesquisa de Busca
+
+function abrirModalBuscaErro(msg) {
+    const modal = document.getElementById("searchErrorModal");
+    const msgBox = document.getElementById("searchErrorMsg");
+    const closeBtn = document.getElementById("closeSearchError");
+
+    if (!modal || !msgBox || !closeBtn) {
+        console.error("Modal de busca não encontrado no HTML.");
+        return;
+    }
+
+    msgBox.textContent = msg;
+    modal.style.display = "block";
+
+    closeBtn.onclick = () => modal.style.display = "none";
+
+    window.onclick = (e) => {
+        if (e.target === modal) modal.style.display = "none";
+    };
 }
 
 // Módulo de Geolocalização

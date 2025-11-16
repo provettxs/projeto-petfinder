@@ -1,58 +1,55 @@
 ﻿@model petfinder.Models.Usuario
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Cadastro";
 }
 
-<h1>Cadastro de Usuários</h1>
+<div class="auth-container">
+    <div class="auth-card large">
+        <h2 class="auth-title">Criar Conta</h2>
+        <p class="auth-subtitle">Preencha seus dados para criar sua conta</p>
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <!-- FORMULÁRIO CORRETO -->
         <form asp-action="Create" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
+                <label asp-for="Nome"></label>
+                <input asp-for="Nome" class="form-control auth-input" />
                 <span asp-validation-for="Nome" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Email" class="control-label"></label>
-                <input asp-for="Email" class="form-control" />
+            <div class="form-group mt-2">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="form-control auth-input" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Senha" class="control-label"></label>
-                <input asp-for="Senha" type="password" class="form-control" />
+            <div class="form-group mt-2">
+                <label asp-for="Senha"></label>
+                <input asp-for="Senha" type="password" class="form-control auth-input" />
                 <span asp-validation-for="Senha" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="Telefone" class="control-label"></label>
-                <input asp-for="Telefone" class="form-control" />
+            <div class="form-group mt-2">
+                <label asp-for="Telefone"></label>
+                <input asp-for="Telefone" class="form-control auth-input" />
                 <span asp-validation-for="Telefone" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <label asp-for="TipoUsuario" class="control-label"></label>
-                <select asp-for="TipoUsuario" class="form-control"
+            <div class="form-group mt-2">
+                <label asp-for="TipoUsuario"></label>
+                <select asp-for="TipoUsuario" class="form-control auth-input"
                         asp-items="Html.GetEnumSelectList<TipoUsuario>()"></select>
                 <span asp-validation-for="TipoUsuario" class="text-danger"></span>
             </div>
 
-            <div class="form-group">
-                <input type="submit" value="Salvar" class="btn btn-info" />
-            </div>
+            <button type="submit" class="btn auth-btn-primary mt-3">Criar Conta</button>
         </form>
-    </div>
-</div>
 
-<div>
-    <a asp-controller="Home" asp-action="Index" class="btn-back">↩ Voltar</a>
+        <div class="auth-footer">
+            <a asp-controller="Home" asp-action="Index" class="auth-link back-link">↩ Voltar</a>
+        </div>
+    </div>
 </div>
 
 @section Scripts {

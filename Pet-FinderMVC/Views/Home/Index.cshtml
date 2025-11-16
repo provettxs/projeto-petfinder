@@ -16,8 +16,18 @@
                         <button id="searchBtn"><i class="fas fa-search"></i></button>
                     </div>
 
+                    <!-- Modal de erro da pesquisa -->
+<div id="searchErrorModal" class="modal">
+    <div class="modal-content">
+        <span id="closeSearchError" class="close">&times;</span>
+        <p id="searchErrorMsg" style="font-size:18px; font-weight:600; text-align:center;">
+            Nome de animal digitado não registrado ainda. Digite um nome válido que foi registrado.
+        </p>
+    </div>
+</div>
+
                     <div class="hero-buttons">
-                        <button class="btn btn-primary" id="learnMoreBtn">Saiba mais</button>
+                        <a href="#" id="saibaMaisBtn" class="btn btn-primary">Saiba Mais</a>
                         <button class="btn btn-outline" id="recentCasesBtn">Ver casos recentes</button>
                     </div>
                 </div>
@@ -32,41 +42,41 @@
         </div>
     </div>
 
-    <!-- Features Section -->
-    <section class="features full-width-bg">
-        <div class="container">
-            <div class="section-title">
-                <h2>Como o Pet Finder funciona</h2>
-                <p>Uma plataforma simples e eficiente para reunir animais e seus donos</p>
+   <!-- Features Section -->
+<section id="featuresSection" class="features full-width-bg">
+    <div class="container">
+        <div class="section-title">
+            <h2>Como o Pet Finder funciona</h2>
+            <p>Uma plataforma simples e eficiente para reunir animais e seus donos</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Busca Avançada</h3>
+                <p>Encontre animais perdidos ou registre animais encontrados com nossa ferramenta de busca inteligente.</p>
             </div>
 
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-search"></i>
-                    </div>
-                    <h3>Busca Avançada</h3>
-                    <p>Encontre animais perdidos ou registre animais encontrados com nossa ferramenta de busca inteligente.</p>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marked-alt"></i>
                 </div>
+                <h3>Mapa Interativo</h3>
+                <p>Visualize todos os casos registrados em um mapa interativo com filtros por localização e data.</p>
+            </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-map-marked-alt"></i>
-                    </div>
-                    <h3>Mapa Interativo</h3>
-                    <p>Visualize todos os casos registrados em um mapa interativo com filtros por localização e data.</p>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bell"></i>
                 </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-bell"></i>
-                    </div>
-                    <h3>Notificações</h3>
-                    <p>Receba alertas quando um animal compatível com suas buscas for registrado no sistema.</p>
-                </div>
+                <h3>Notificações</h3>
+                <p>Receba alertas quando um animal compatível com suas buscas for registrado no sistema.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
     <!-- CTA Section -->
     <section class="cta full-width-bg">
@@ -135,12 +145,16 @@
                 </div>
             </div>
 
-            <div class="footer-section">
-                <h3>Links Rápidos</h3>
-                <a href="#" class="nav-link" data-page="home">Início</a>
-                <a href="#" class="nav-link" data-page="perdidos">Animais Perdidos</a>
-                <a href="#" class="nav-link" data-page="encontrados">Animais Encontrados</a>
-            </div>
+<div class="footer-section">
+    <h3>Links Rápidos</h3>
+
+    <ul class="footer-links">
+        <li><a href="#" class="footer-link" data-page="home">Início</a></li>
+        <li><a href="/Animal/Perdidos" class="footer-link">Animais Perdidos</a></li>
+        <li><a href="/Animal/Encontrados" class="footer-link">Animais Encontrados</a></li>
+    </ul>
+</div>
+
 
             <div class="footer-section">
                 <h3>Contato</h3>
