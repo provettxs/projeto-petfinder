@@ -10,5 +10,6 @@ namespace petfinder.Models
         public DbSet<Registro> Registros { get; set; }
         public DbSet<Localizacao> Localizacoes { get; set; }
         public DbSet<Notificacao> Notificacoes { get; set; }
+        public DbSet<PasswordResetToken> PasswordResetTokens { get; set; }
     }
 }

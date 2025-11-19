@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using petfinder.Models;
+using petfinder.Services;
 
 namespace petfinder
 {
@@ -20,7 +21,7 @@ namespace petfinder
             builder.Services.AddRazorPages().AddRazorRuntimeCompilation();
 
             builder.Services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddSession(options =>
             {
@@ -28,6 +29,9 @@ namespace petfinder
                 options.Cookie.HttpOnly = true;
                 options.Cookie.IsEssential = true;
             });
+
+            // Registrar serviço de email
+            builder.Services.AddTransient<IEmailSender, SmtpEmailSender>();
 
             var app = builder.Build();
 

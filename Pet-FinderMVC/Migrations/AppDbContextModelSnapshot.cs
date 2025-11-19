@@ -87,7 +87,8 @@ namespace petfinder.Migrations
 
                     b.Property<string>("Endereco")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.Property<double>("Latitude")
                         .HasColumnType("float");
@@ -123,6 +124,34 @@ namespace petfinder.Migrations
                     b.HasIndex("UsuarioId");
 
                     b.ToTable("Notificacoes");
+                });
+
+            modelBuilder.Entity("petfinder.Models.PasswordResetToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("Used")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("PasswordResetTokens");
                 });
 
             modelBuilder.Entity("petfinder.Models.Registro", b =>
@@ -200,6 +229,17 @@ namespace petfinder.Migrations
                 });
 
             modelBuilder.Entity("petfinder.Models.Notificacao", b =>
+                {
+                    b.HasOne("petfinder.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("petfinder.Models.PasswordResetToken", b =>
                 {
                     b.HasOne("petfinder.Models.Usuario", "Usuario")
                         .WithMany()
