@@ -17,7 +17,7 @@ O registro de testes de usabilidade é um documento ou planilha onde são coleta
 
 Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
 
-**Cenário 1**: Registro de Animal Perdido
+**Cenário 1**: Registro de Animal Perdido <br>
       Objetivo: Avaliar a facilidade em registrar um pet perdido.
 | **Usuário**   | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
@@ -27,7 +27,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Usuário 4    |          260          |                33                 |         não        |             3           |             perdeu-se na navegação entre as etapas.                 |                     | 
 | Usuário 5    |         230           |               29                  |       sim          |          0              |            tudo certo                  |                     | 
 
-**Cenário 2**:  Consulta de Animais Encontrados
+**Cenário 2**:  Consulta de Animais Encontrados <br>
     Objetivo: Verificar eficiência da busca e dos filtros.        
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
@@ -37,7 +37,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Usuário 4   |         175           |               19                  |        não         |           2             |            Não entendeu a combinação de filtros.                 |                     | 
 | Usuário 5   |        160            |               17                  |       sim          |           1             |             Sentiu falta do destaque no botão "aplicar filtro".                 |                     | 
 
-**Cenário 3**: Contato com Quem Encontrou o Pet
+**Cenário 3**: Contato com Quem Encontrou o Pet<br>
       Objetivo: Avaliar a clareza do processo de comunicação.      
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
@@ -47,7 +47,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Usuário 4   |         120           |                 14                |        não         |           2             |            Não achou o botão de contato na primeira tenativa.                  |                     | 
 | Usuário 5   |         95           |              10                   |       sim          |            0            |            Layout bom,comuicação fluida.                  |                     | 
 
-**Cenário 4**:  Marcar Caso como Resolvido
+**Cenário 4**:  Marcar Caso como Resolvido<br>
     Objetivo: Testar a finalização e atualização de status.           
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
@@ -57,7 +57,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 | Usuário 4   |          105          |                13                 |        não         |          2              |             Clicou em “Editar” achando que era resolver.                 |                     | 
 | Usuário 5   |         82           |                 9                |        sim         |            0            |             Atualização funcionou rápido.                 |                     | 
 
-**Cenário 5**:  Cadastro Inicial de Usuário
+**Cenário 5**:  Cadastro Inicial de Usuário<br>
     Objetivo: Verificar a simplicidade do cadastro.       
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
