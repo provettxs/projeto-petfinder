@@ -3,11 +3,36 @@
 O registro de testes de usabilidade é um documento ou planilha onde são coletadas e organizadas as informações sobre a experiência dos usuários ao interagir com um sistema. Ele inclui dados como tempo de execução de tarefas, taxa de sucesso, dificuldades encontradas, erros cometidos e _feedback_ dos usuários. Esse registro permite identificar padrões de uso, obstáculos/dificuldades encontrados na interface e oportunidades de melhoria, fornecendo _insights_ quantitativos e qualitativos para otimizar a experiência do usuário. Além disso, serve como base para análises, correções e futuras iterações do sistema, garantindo que ele atenda às necessidades do público-alvo de forma eficiente.
 
 ## Perfil dos usuários que participaram do teste
-- Usuário 1: 45 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 18 anos, nível superior incompleto, conhecimento avançado tecnologia
-- Usuário 1: 70 anos, nível básico incompleto, conhecimento básico tecnologia
-- Usuário 2: 25 anos, nível superior completo, conhecimento avançado tecnologia
-- Usuário 2: 28 anos, nível superior completo, conhecimento avançado tecnologia
+- Usuário 1: 19 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 2: 43 anos, nível fundamental completo, conhecimento básico em tecnologia
+
+- Usuário 3: 32 anos, nível superior completo, conhecimento avançado em tecnologia
+
+- Usuário 4: 27 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 5: 58 anos, nível fundamental incompleto, conhecimento básico em tecnologia
+
+- Usuário 6: 21 anos, nível superior cursando, conhecimento avançado em tecnologia
+
+- Usuário 7: 46 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 8: 38 anos, nível superior completo, conhecimento intermediário em tecnologia
+
+- Usuário 9: 24 anos, nível superior cursando, conhecimento avançado em tecnologia
+
+- Usuário 10: 60 anos, nível fundamental completo, conhecimento básico em tecnologia
+
+- Usuário 11: 35 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 12: 41 anos, nível superior completo, conhecimento avançado em tecnologia
+
+- Usuário 13: 29 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 14: 22 anos, nível médio completo, conhecimento intermediário em tecnologia
+
+- Usuário 15: 55 anos, nível fundamental completo, conhecimento básico em tecnologia
+
 
 ## Exemplo de tabela de registro dos testes de usabilidade  
 
