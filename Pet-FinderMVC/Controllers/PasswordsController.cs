@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
@@ -34,7 +34,7 @@ namespace petfinder.Controllers
         {
             string emailFix = email?.Trim() ?? "";
 
-            // Sempre retornar a mesma resposta por seguranÁa (n„o vazar existÍncia de email)
+            // Sempre retornar a mesma resposta por seguran√ßa (n√£o vazar exist√™ncia de email)
             var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == emailFix);
             if (usuario != null)
             {
@@ -57,14 +57,14 @@ namespace petfinder.Controllers
                 await _context.SaveChangesAsync();
 
                 var resetUrl = Url.Action("Reset", "Passwords", new { token = token }, Request.Scheme);
-                var body = $"Ol·,<br/><br/>Recebemos uma solicitaÁ„o para redefinir sua senha. " +
-                           $"Clique no link abaixo para criar uma nova senha (v·lido atÈ {expires:yyyy-MM-dd HH:mm} UTC):<br/><br/>" +
-                           $"<a href=\"{resetUrl}\">Redefinir senha</a><br/><br/>Se vocÍ n„o solicitou, ignore este email.";
+                var body = $"Ol√°,<br/><br/>Recebemos uma solicita√ß√£o para redefinir sua senha. " +
+                           $"Clique no link abaixo para criar uma nova senha (v√°lido at√© {expires:yyyy-MM-dd HH:mm} UTC):<br/><br/>" +
+                           $"<a href=\"{resetUrl}\">Redefinir senha</a><br/><br/>Se voc√™ n√£o solicitou, ignore este email.";
 
-                await _emailSender.SendEmailAsync(usuario.Email ?? "", "RedefiniÁ„o de senha - PetFinder", body);
+                await _emailSender.SendEmailAsync(usuario.Email ?? "", "Redefini√ß√£o de senha - PetFinder", body);
             }
 
-            ViewBag.Message = "Se o email existir em nosso sistema, um link de redefiniÁ„o foi enviado.";
+            ViewBag.Message = "Se o email existir em nosso sistema, um link de redefini√ß√£o foi enviado.";
             return View("ForgotConfirmation");
         }
 
@@ -117,15 +117,15 @@ namespace petfinder.Controllers
         public string Token { get; set; } = string.Empty;
 
         [System.ComponentModel.DataAnnotations.Display(Name = "Nova Senha")]
-        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "A nova senha È obrigatÛria.")]
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "A nova senha √© obrigat√≥ria.")]
         [System.ComponentModel.DataAnnotations.MinLength(6, ErrorMessage = "A senha deve ter ao menos 6 caracteres.")]
         [System.ComponentModel.DataAnnotations.DataType(System.ComponentModel.DataAnnotations.DataType.Password)]
         public string NewPassword { get; set; } = string.Empty;
 
         [System.ComponentModel.DataAnnotations.Display(Name = "Confirmar Senha")]
-        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "A confirmaÁ„o de senha È obrigatÛria.")]
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "A confirma√ß√£o de senha √© obrigat√≥ria.")]
         [System.ComponentModel.DataAnnotations.DataType(System.ComponentModel.DataAnnotations.DataType.Password)]
-        [System.ComponentModel.DataAnnotations.Compare(nameof(NewPassword), ErrorMessage = "As senhas n„o coincidem.")]
+        [System.ComponentModel.DataAnnotations.Compare(nameof(NewPassword), ErrorMessage = "As senhas n√£o coincidem.")]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
 }
