@@ -13,27 +13,6 @@ O registro de testes de usabilidade é um documento ou planilha onde são coleta
 
 - Usuário 5: 58 anos, nível fundamental incompleto, conhecimento básico em tecnologia
 
-- Usuário 6: 21 anos, nível superior cursando, conhecimento avançado em tecnologia
-
-- Usuário 7: 46 anos, nível médio completo, conhecimento intermediário em tecnologia
-
-- Usuário 8: 38 anos, nível superior completo, conhecimento intermediário em tecnologia
-
-- Usuário 9: 24 anos, nível superior cursando, conhecimento avançado em tecnologia
-
-- Usuário 10: 60 anos, nível fundamental completo, conhecimento básico em tecnologia
-
-- Usuário 11: 35 anos, nível médio completo, conhecimento intermediário em tecnologia
-
-- Usuário 12: 41 anos, nível superior completo, conhecimento avançado em tecnologia
-
-- Usuário 13: 29 anos, nível médio completo, conhecimento intermediário em tecnologia
-
-- Usuário 14: 22 anos, nível médio completo, conhecimento intermediário em tecnologia
-
-- Usuário 15: 55 anos, nível fundamental completo, conhecimento básico em tecnologia
-
-
 ## Exemplo de tabela de registro dos testes de usabilidade  
 
 Para registrar os indicadores de cada cenário, é preciso manter a coerência com os critérios quantitativos e qualitativos que foram definidos no plano de testes de usabilidade.
@@ -50,7 +29,7 @@ Para registrar os indicadores de cada cenário, é preciso manter a coerência c
 **Cenário 2**:         
 | **Usuário**  | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1   |                    |                                 |                 |                        |                              |                     |      
+| Usuário 1   |        120            |             27                    |        sim         |            1            |            Teve dificuldade para enviar a foto.                  |                     |      
 | Usuário 2   |                    |                                 |                 |                        |                              |                     |      
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
