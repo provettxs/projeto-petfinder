@@ -65,7 +65,7 @@ namespace petfinder.Controllers
                 return View(animal);
             }
 
-            // Buscar ou criar usuário pelo email
+            // Buscar ou criar usuário
             var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == UsuarioEmail);
             if (usuario == null)
             {
@@ -76,7 +76,7 @@ namespace petfinder.Controllers
 
             animal.UsuarioId = usuario.Id;
 
-            // Upload de imagem
+            // Processar imagem
             await ProcessarUploadImagem(animal);
 
             _context.Animais.Add(animal);
@@ -88,7 +88,6 @@ namespace petfinder.Controllers
         }
 
         // ================= EDIT =================
-        // EDIT GET
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -103,35 +102,45 @@ namespace petfinder.Controllers
             return View(animal);
         }
 
-        // EDIT POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Animal animal, string UsuarioEmail)
         {
-            if (id != animal.Id) return NotFound();
+            if (id != animal.Id)
+                return NotFound();
+
             if (!ModelState.IsValid)
             {
                 CarregarSelects(animal);
                 return View(animal);
             }
 
-            var animalOriginal = await _context.Animais
+            // Buscar registro original
+            var animalDb = await _context.Animais
                 .Include(a => a.Localizacao)
                 .FirstOrDefaultAsync(a => a.Id == id);
 
-            if (animalOriginal == null) return NotFound();
+            if (animalDb == null)
+                return NotFound();
 
-            // Atualiza campos principais
-            animalOriginal.Nome = animal.Nome;
-            animalOriginal.Tipo = animal.Tipo;
-            animalOriginal.Porte = animal.Porte;
-            animalOriginal.Idade = animal.Idade;
-            animalOriginal.Raca = animal.Raca;
-            animalOriginal.Cor = animal.Cor;
-            animalOriginal.Descricao = animal.Descricao;
-            animalOriginal.EstaPerdido = animal.EstaPerdido;
+            // Atualizar campos
+            animalDb.Nome = animal.Nome;
+            animalDb.Tipo = animal.Tipo;
+            animalDb.Porte = animal.Porte;
+            animalDb.Idade = animal.Idade;
+            animalDb.Raca = animal.Raca;
+            animalDb.Cor = animal.Cor;
+            animalDb.Descricao = animal.Descricao;
 
-            // Buscar ou criar usuário
+            // CORREÇÃO PRINCIPAL — atualiza corretamente o estado Perdido/Encontrado
+            bool antes = animalDb.EstaPerdido;
+            animalDb.EstaPerdido = animal.EstaPerdido;
+
+            // Notificar caso o status mude para encontrado
+            if (antes == true && animalDb.EstaPerdido == false)
+                await RegistrarNotificacaoEncontrado(animalDb);
+
+            // Atualiza usuário
             var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == UsuarioEmail);
             if (usuario == null)
             {
@@ -139,19 +148,19 @@ namespace petfinder.Controllers
                 _context.Usuarios.Add(usuario);
                 await _context.SaveChangesAsync();
             }
-            animalOriginal.UsuarioId = usuario.Id;
+            animalDb.UsuarioId = usuario.Id;
 
             // Atualiza localização
             if (animal.Latitude != 0 && animal.Longitude != 0)
             {
-                if (animalOriginal.Localizacao != null)
+                if (animalDb.Localizacao != null)
                 {
-                    animalOriginal.Localizacao.Latitude = animal.Latitude;
-                    animalOriginal.Localizacao.Longitude = animal.Longitude;
+                    animalDb.Localizacao.Latitude = animal.Latitude;
+                    animalDb.Localizacao.Longitude = animal.Longitude;
                 }
                 else
                 {
-                    animalOriginal.Localizacao = new Localizacao
+                    animalDb.Localizacao = new Localizacao
                     {
                         Latitude = animal.Latitude,
                         Longitude = animal.Longitude
@@ -159,19 +168,17 @@ namespace petfinder.Controllers
                 }
             }
 
-            // Processa imagem
-            await ProcessarUploadImagem(animal);
-            if (!string.IsNullOrEmpty(animal.Foto))
+            // Atualiza imagem
+            if (animal.ImagemUpload != null)
             {
-                animalOriginal.Foto = animal.Foto;
+                await ProcessarUploadImagem(animal);
+                animalDb.Foto = animal.Foto;
             }
 
-            // Salva alterações
             await _context.SaveChangesAsync();
 
             return RedirectToAction(nameof(Details), new { id = animal.Id });
         }
-
 
         // ================= DELETE =================
         public async Task<IActionResult> Delete(int? id)
@@ -247,8 +254,6 @@ namespace petfinder.Controllers
         }
 
         // ================= MÉTODOS AUXILIARES =================
-        private bool AnimalExists(int id) => _context.Animais.Any(a => a.Id == id);
-
         private void CarregarSelects(Animal? animal = null)
         {
             ViewBag.Usuarios = new SelectList(_context.Usuarios, "Id", "Email", animal?.UsuarioId);
@@ -287,24 +292,28 @@ namespace petfinder.Controllers
         private async Task RegistrarNotificacaoCadastro(Animal animal)
         {
             var usuario = await _context.Usuarios.FindAsync(animal.UsuarioId);
+
             _context.Notificacoes.Add(new Notificacao
             {
                 UsuarioId = animal.UsuarioId,
                 Mensagem = $"O usuário {usuario?.Nome ?? "Desconhecido"} cadastrou o animal {animal.Nome} como {(animal.EstaPerdido ? "PERDIDO" : "ENCONTRADO")}.",
                 DataHora = DateTime.Now
             });
+
             await _context.SaveChangesAsync();
         }
 
         private async Task RegistrarNotificacaoEncontrado(Animal animal)
         {
             var usuario = await _context.Usuarios.FindAsync(animal.UsuarioId);
+
             _context.Notificacoes.Add(new Notificacao
             {
                 UsuarioId = animal.UsuarioId,
                 Mensagem = $"O usuário {usuario?.Nome ?? "Desconhecido"} marcou o animal {animal.Nome} como ENCONTRADO!",
                 DataHora = DateTime.Now
             });
+
             await _context.SaveChangesAsync();
         }
     }
