@@ -5,7 +5,7 @@
 namespace petfinder.Migrations
 {
     /// <inheritdoc />
-    public partial class AddPasswordResetTokensTable : Migration
+    public partial class AddLocalizacaoDoAnimal : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

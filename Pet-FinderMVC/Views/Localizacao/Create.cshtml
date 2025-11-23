@@ -1,4 +1,4 @@
-﻿@model petfinder.Models.Localizacao
+﻿@model petfinder.Models.Animal
 
 @{
     ViewData["Title"] = "Create";
@@ -11,33 +11,19 @@
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="Endereco" class="control-label"></label>
-                <input asp-for="Endereco" class="form-control" id="Endereco" readonly />
-                <span asp-validation-for="Endereco" class="text-danger"></span>
-            </div>
-            
-            <div class="form-group" style="display:none;">
-                <label asp-for="Latitude" class="control-label"></label>
-                <input asp-for="Latitude" type="hidden" class="form-control" id="Latitude" readonly />
-                <span asp-validation-for="Latitude" class="text-danger"></span>
+                <label asp-for="UltimaLocalizacao" class="control-label">Localização Encontrado/Perdido</label>
+                <input asp-for="UltimaLocalizacao" class="form-control" id="UltimaLocalizacaoInput" readonly />
+                <span asp-validation-for="UltimaLocalizacao" class="text-danger"></span>
             </div>
 
             <div class="form-group" style="display:none;">
-                <label asp-for="Longitude" class="control-label"></label>
-                <input asp-for="Longitude" type="hidden" class="form-control" id="Longitude" readonly />
-                <span asp-validation-for="Longitude" class="text-danger"></span>
+                <label asp-for="Localizacao.Latitude" class="control-label"></label>
+                <input asp-for="Localizacao.Latitude" type="hidden" class="form-control" id="Latitude" readonly />
             </div>
-
-            <div class="form-group">
-                <button type="button" id="btnLocalizar" class="btn btn-success">
-                    📍 Obter minha localização
-                </button>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Salvar" class="btn btn-primary" />
+            <div class="form-group" style="display:none;">
+                <label asp-for="Localizacao.Longitude" class="control-label"></label>
+                <input asp-for="Localizacao.Longitude" type="hidden" class="form-control" id="Longitude" readonly />
             </div>
 
         </form>

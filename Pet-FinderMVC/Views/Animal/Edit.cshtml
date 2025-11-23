@@ -89,10 +89,13 @@
             </div>
 
             <div class="form-group mb-3">
-                <label asp-for="UsuarioId" class="form-label">Usuário Responsável</label>
-                <select asp-for="UsuarioId" class="form-select" asp-items="ViewBag.UsuarioId"></select>
-                <span asp-validation-for="UsuarioId" class="text-danger"></span>
+                <label class="form-label">Usuário Responsável</label>
+                <input type="email" id="UsuarioEmail" name="UsuarioEmail" class="form-control" placeholder="Digite o email do usuário"
+                       value="@Model.Usuario?.Email" required />
             </div>
+
+
+
 
             <div class="form-group mb-4">
                 <label asp-for="ImagemUpload" class="form-label">Foto do Animal</label>

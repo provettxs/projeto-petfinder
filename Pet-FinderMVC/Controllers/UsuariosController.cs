@@ -51,6 +51,7 @@ namespace petfinder.Controllers
             // Login automático
             HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
             HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
+            HttpContext.Session.SetString("UsuarioId", usuario.Id.ToString());
 
             return RedirectToAction("Index", "Home");
         }
@@ -78,9 +79,10 @@ namespace petfinder.Controllers
                 ViewBag.Erro = "Email ou senha inválidos.";
                 return View();
             }
-
             HttpContext.Session.SetString("UsuarioEmail", usuario.Email ?? "");
             HttpContext.Session.SetString("UsuarioNome", usuario.Nome ?? "");
+            HttpContext.Session.SetString("UsuarioId", usuario.Id.ToString());
+
 
             return RedirectToAction("Index", "Home");
         }
@@ -194,5 +196,22 @@ namespace petfinder.Controllers
         {
             return _context.Usuarios.Any(e => e.Id == id);
         }
+
+        public async Task<IActionResult> MeuPerfil()
+        {
+            int? id = HttpContext.Session.GetInt32("UsuarioId");
+
+            if (id == null)
+                return RedirectToAction("Login", "Usuarios");
+
+            var usuario = await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
+
+            if (usuario == null)
+                return NotFound();
+
+            return View("Details", usuario); // reaproveita a view Details
+        }
+
     }
+
 }

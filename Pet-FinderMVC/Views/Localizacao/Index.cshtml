@@ -1,47 +1,29 @@
-﻿@model IEnumerable<petfinder.Models.Localizacao>
+﻿@model petfinder.Models.Localizacao
 
-@{
-    ViewData["Title"] = "Index";
-}
+<h2>Localização do Pet</h2>
 
-<h1>Index</h1>
+<div id="map" style="height: 500px; width: 100%;"></div>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Endereco)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Latitude)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Longitude)
-            </th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Endereco)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Latitude)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Longitude)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    const lat = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Latitude));
+    const lng = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Longitude));
+
+    if (lat !== null && lng !== null && (lat !== 0 || lng !== 0)) {
+        const map = L.map('map').setView([lat, lng], 16);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([lat, lng]).addTo(map)
+            .bindPopup("@Model.Endereco")
+            .openPopup();
+    } else {
+        document.getElementById('map').innerHTML =
+            '<div style="padding: 20px; text-align: center;"><h3>⚠️ Localização do Animal não informada.</h3><p>Verifique o registro do animal para adicionar as coordenadas.</p></div>';
+    }
+</script>

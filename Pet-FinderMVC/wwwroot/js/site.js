@@ -457,5 +457,24 @@ function abrirModalBuscaErro(msg) {
             lngInput.value = lngInput.value || '';
         }
         enderecoInput.value = enderecoInput.value || 'Não foi possível obter o endereço';
+
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (pos) {
+                const userLat = pos.coords.latitude;
+                const userLng = pos.coords.longitude;
+
+                // traçar rota
+                L.Routing.control({
+                    waypoints: [
+                        L.latLng(userLat, userLng),
+                        L.latLng(lat, lng)
+                    ],
+                    routeWhileDragging: false
+                }).addTo(map);
+            });
+        }
+
     }
+
 })();
+

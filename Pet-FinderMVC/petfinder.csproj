@@ -36,6 +36,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\imagens\animais\" />
+    <Folder Include="wwwroot\lib\leaflet\" />
   </ItemGroup>
 
 </Project>

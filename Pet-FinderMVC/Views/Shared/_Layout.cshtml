@@ -6,6 +6,7 @@
     <title>@ViewData["Title"] - PetFinder</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/petfinder.styles.css" asp-append-version="true" />
     <link rel="shortcut icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
     <link rel="icon" type="image/png" sizes="32x32" href="~/favicon-32x32.png" asp-append-version="true" />
@@ -21,34 +22,67 @@
                 <img src="~/lib/logopetfinder.png" alt="PetFinder Logo" width="80" height="80" style="margin-right:-3px;" />
                 <div class="logo-text"></div>
             </a>
-            
-            <nav>
-                <ul>
-                    <li><a href="#" class="nav-link active" data-page="home">Início</a></li>
 
-                    <!-- Dropdown Animais -->
-                    <li class="dropdown">
-                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Pets</a>
-                        <ul class="dropdown-menu">
-                                <li class="nav-item">
-                                    <a asp-controller="Animal" asp-action="Create" class="nav-link">Cadastrar Animais</a>
-                                </li>
+                <nav>
+                    <ul class="top-menu">
 
-                                <li class="nav-item">
-                                    <a asp-controller="Animal" asp-action="Perdidos" class="dropdown-item">Perdidos</a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a asp-controller="Animal" asp-action="Encontrados" class="dropdown-item">Encontrados</a>
-                                </li>
-
-                        </ul>
-                    </li>
-                        <li class="nav-item">
-                            <a asp-controller="Notificacao" asp-action="Index" class="nav-link">Notificações</a>
+                        <li>
+                            <a asp-controller="Home" asp-action="Index" class="nav-item-top">
+                                <i class="bi bi-house-door"></i>
+                                <span>Início</span>
+                            </a>
                         </li>
-                </ul>
-            </nav>
+
+                        <!-- Dropdown Pets -->
+                        <li class="dropdown">
+                            <a asp-controller="Animal" asp-action="Create" class="nav-item-top">
+                                <i class="bi bi-plus-lg" style="font-size: 1.6rem;"></i>
+                                <span>Pets</span>
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a asp-controller="Animal" asp-action="Create" class="dropdown-item">Cadastrar Animais</a></li>
+                                <li><a asp-controller="Animal" asp-action="Perdidos" class="dropdown-item">Perdidos</a></li>
+                                <li><a asp-controller="Animal" asp-action="Encontrados" class="dropdown-item">Encontrados</a></li>
+                            </ul>
+                        </li>
+
+                        <li>
+                            <a asp-controller="Notificacao" asp-action="Index" class="nav-item-top">
+                                <i class="bi bi-bell"></i>
+                                <span>Notificações</span>
+                            </a>
+                        </li>
+
+                        @{
+                            var usuarioLogado = HttpContextAccessor.HttpContext?.Session.GetString("UsuarioEmail") != null;
+                        }
+
+                        @if (usuarioLogado)
+                        {
+                            var userId = HttpContextAccessor.HttpContext?.Session.GetString("UsuarioId");
+                            <li>
+                                <a asp-controller="Usuarios" asp-action="Details" asp-route-id="@userId" class="nav-item-top">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>Perfil</span>
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a asp-controller="Usuarios" asp-action="Login" class="nav-item-top">
+                                    <i class="bi bi-box-arrow-in-right"></i>
+                                    <span>Entrar</span>
+                                </a>
+                            </li>
+                        }
+
+
+
+                    </ul>
+                </nav>
+
 
                 <div class="auth-buttons">
 
@@ -79,6 +113,9 @@
                 </div>
         </div>
     </div>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
 </header>
 
 <div class="container">

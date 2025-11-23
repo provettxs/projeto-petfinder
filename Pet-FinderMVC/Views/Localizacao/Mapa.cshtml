@@ -1,0 +1,20 @@
+﻿@model petfinder.Models.Localizacao
+
+<h2>Localização do Pet</h2>
+
+<div id="map" style="height: 500px; width: 100%;"></div>
+
+<script>
+    const lat = @Model.Latitude;
+    const lng = @Model.Longitude;
+
+    const map = L.map('map').setView([lat, lng], 16);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19
+    }).addTo(map);
+
+    L.marker([lat, lng]).addTo(map)
+        .bindPopup("@Model.Endereco")
+        .openPopup();
+</script>

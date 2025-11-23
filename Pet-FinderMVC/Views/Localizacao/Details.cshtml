@@ -28,6 +28,14 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Longitude)
         </dd>
+
+        <dd class="col-sm-10">
+            @(Model.Latitude != 0 ? Model.Latitude.ToString() : "Não informada")
+        </dd>
+        <dd class="col-sm-10">
+            @(Model.Longitude != 0 ? Model.Longitude.ToString() : "Não informada")
+        </dd>
+
     </dl>
 </div>
 <div>

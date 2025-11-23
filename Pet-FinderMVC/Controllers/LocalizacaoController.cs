@@ -115,5 +115,19 @@ namespace petfinder.Controllers
         {
             return await _context.Localizacoes.AnyAsync(e => e.Id == id);
         }
+
+        public IActionResult Mapa(int id)
+        {
+            var animal = _context.Animais
+                .Include(a => a.Localizacao)
+                .FirstOrDefault(a => a.Id == id);
+
+            if (animal == null || animal.Localizacao == null)
+                return NotFound();
+
+            return View(animal.Localizacao);
+        }
+
+
     }
 }

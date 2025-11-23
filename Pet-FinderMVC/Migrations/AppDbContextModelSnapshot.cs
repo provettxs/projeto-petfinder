@@ -37,6 +37,9 @@ namespace petfinder.Migrations
                     b.Property<DateTime?>("DataDesaparecimento")
                         .HasColumnType("datetime2");
 
+                    b.Property<DateTime>("DataRegistro")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Descricao")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -49,6 +52,15 @@ namespace petfinder.Migrations
 
                     b.Property<int>("Idade")
                         .HasColumnType("int");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("LocalizacaoId")
+                        .HasColumnType("int");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("float");
 
                     b.Property<string>("Nome")
                         .IsRequired()
@@ -72,6 +84,8 @@ namespace petfinder.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("LocalizacaoId");
+
                     b.HasIndex("UsuarioId");
 
                     b.ToTable("Animais");
@@ -85,15 +99,18 @@ namespace petfinder.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("DataRegistro")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Endereco")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<double>("Latitude")
+                    b.Property<double?>("Latitude")
                         .HasColumnType("float");
 
-                    b.Property<double>("Longitude")
+                    b.Property<double?>("Longitude")
                         .HasColumnType("float");
 
                     b.HasKey("Id");
@@ -219,11 +236,17 @@ namespace petfinder.Migrations
 
             modelBuilder.Entity("petfinder.Models.Animal", b =>
                 {
+                    b.HasOne("petfinder.Models.Localizacao", "Localizacao")
+                        .WithMany()
+                        .HasForeignKey("LocalizacaoId");
+
                     b.HasOne("petfinder.Models.Usuario", "Usuario")
                         .WithMany("Animais")
                         .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Localizacao");
 
                     b.Navigation("Usuario");
                 });

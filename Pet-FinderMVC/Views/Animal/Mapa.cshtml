@@ -1,0 +1,30 @@
+﻿<div id="map"></div>
+
+<style>
+    #map {
+        height: 500px;
+        width: 100%;
+    }
+</style>
+
+<script>
+    var lat = parseFloat("@(Model.Localizacao?.Latitude.GetValueOrDefault(0))");
+    var lng = parseFloat("@(Model.Localizacao?.Longitude.GetValueOrDefault(0))");
+
+    if(lat === 0 && lng === 0){
+        alert("Localização do animal não informada!");
+    } else {
+        var map = L.map('map').setView([lat, lng], 15);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        L.marker([lat, lng]).addTo(map)
+            .bindPopup(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Nome + " - Última localização")))
+            .openPopup();
+    }
+</script>
+
+

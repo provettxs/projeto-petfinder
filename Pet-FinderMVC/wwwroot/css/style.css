@@ -1308,3 +1308,34 @@ footer {
     padding: 10px;
 }
 
+.top-menu {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item-top {
+    display: flex;
+    flex-direction: column; /* Ícone acima */
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+    .nav-item-top i {
+        font-size: 22px; /* tamanho do ícone */
+        margin-bottom: 2px;
+    }
+
+    .nav-item-top:hover,
+    .nav-item-top.active {
+        color: #28a745; /* verde igual ao da sua imagem */
+        font-weight: bold;
+    }
+
+/* Corrige espaçamento do dropdown no novo layout */
+.dropdown .nav-item-top {
+    padding: 0;
+}
