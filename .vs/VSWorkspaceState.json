@@ -1,6 +1,14 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\Pet-FinderMVC",
+    "\\Pet-FinderMVC\\.config",
+    "\\Pet-FinderMVC\\Controllers",
+    "\\Pet-FinderMVC\\Filters",
+    "\\Pet-FinderMVC\\Migrations",
+    "\\Pet-FinderMVC\\Models",
+    "\\workflows"
   ],
+  "SelectedNode": "\\Pet-FinderMVC\\petfinder.sln",
   "PreviewInSolutionExplorer": false
 }
