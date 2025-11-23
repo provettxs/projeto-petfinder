@@ -16,7 +16,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-001 – O sistema deve permitir o cadastro de usuários (dono, quem encontrou, ONG). |
 | **Descrição do Teste na Aplicação** | Na página inicial, o usuário clica em **“Criar conta”**, é redirecionado para o formulário de cadastro e preenche os campos obrigatórios (nome, e-mail e senha). Ao confirmar, o sistema registra o usuário e o redireciona para a página inicial autenticado. |
 | **Critério de Êxito** | Cadastro realizado com sucesso e usuário autenticado. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/15HqPtfK-Ln_qhki9YXyz3325MDt8wSv9/view?usp=sharing |
 
 
 ---
@@ -29,7 +29,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-002 – O sistema deve permitir registrar um animal perdido com os dados necessários (foto, espécie, raça, porte, cor, última localização). |
 | **Descrição do Teste na Aplicação** | Após realizar login, o usuário acessa o menu e seleciona **“Registrar pet perdido”**. Preenche todas as informações obrigatórias e confirma o envio. O registro aparece no mapa interativo com o marcador correspondente. |
 | **Critério de Êxito** | O registro aparece corretamente no mapa interativo. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/1pkXlM1aNMjvY7pvU6MkglQRZVG2x2X5L/view?usp=sharing |
 
 
 ---
@@ -42,7 +42,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-009 – O sistema deve permitir registrar um animal encontrado com os mesmos dados do registro de perdido. |
 | **Descrição do Teste na Aplicação** | O usuário autenticado seleciona **“Registrar pet encontrado”**, preenche os dados necessários (incluindo geolocalização automática) e confirma. O registro surge no mapa com localização precisa. |
 | **Critério de Êxito** | Registro exibido corretamente no mapa. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/1L_KROSXGmY7XAstYkmvhxBEg-WwRATu5/view?usp=sharing |
 
 
 ---
@@ -55,7 +55,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-003 – Exibir mapa interativo com marcadores. <br>RF-004 – Permitir filtragem por região, data, espécie, porte e status. |
 | **Descrição do Teste na Aplicação** | Na tela do mapa, o usuário aplica filtros como espécie “cachorro” e região desejada. O mapa atualiza os marcadores e exibe apenas os registros compatíveis com as escolhas feitas. |
 | **Critério de Êxito** | O mapa exibe somente os resultados filtrados. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/1VP830pGF2rXMk526Eu99_tmkX5XFXpA3/view?usp=sharing |
 
 
 ---
@@ -68,7 +68,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-006 – Sistema deve permitir contato rápido via mensagem interna ou e-mail. |
 | **Descrição do Teste na Aplicação** | Ao clicar em um registro no mapa, o usuário encontra a opção **“Entrar em contato”**. O sistema abre o canal de envio com mensagem pré-preenchida e registra o envio, notificando o responsável. |
 | **Critério de Êxito** | Mensagem enviada com sucesso e notificação gerada. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/19nu_NG80cyDpLogt9tFP-aTVxU1mW-_2/view?usp=sharing |
 
 
 ---
