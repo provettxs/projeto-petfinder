@@ -1,42 +1,39 @@
 ﻿@model petfinder.Models.Usuario
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Meu Perfil";
 }
 
-<h1>Details</h1>
+<div class="profile-container">
+    <div class="profile-card">
+        <h2 class="profile-title">Meu Perfil</h2>
+        <p class="profile-subtitle">Informações da sua conta</p>
 
-<div>
-    <h4>Usuario</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nome)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nome)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Email)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Email)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Telefone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Telefone)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TipoUsuario)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TipoUsuario)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-controller="Home" asp-action="Index" class="btn-back">↩ Voltar</a>
+        <div class="profile-info">
+            <div class="info-item">
+                <span class="label">Nome</span>
+                <span class="value">@Model.Nome</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Email</span>
+                <span class="value">@Model.Email</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Telefone</span>
+                <span class="value">@Model.Telefone</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">Tipo de Usuário</span>
+                <span class="value">@Model.TipoUsuario</span>
+            </div>
+        </div>
+
+        <div class="profile-buttons">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-primary profile-btn">Editar</a>
+            <a asp-controller="Home" asp-action="Index" class="btn-outline profile-btn">↩ Voltar</a>
+        </div>
+    </div>
 </div>
