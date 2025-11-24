@@ -82,7 +82,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realize o regis
 | **Requisito Associado** | RF-008 – O sistema deve permitir marcar um registro como resolvido. |
 | **Descrição do Teste na Aplicação** | No perfil do usuário há uma lista com seus registros ativos. Ao selecionar **“Marcar como resolvido”**, o sistema atualiza o status e o registro não aparece mais como ativo no mapa ou nas pesquisas. |
 | **Critério de Êxito** | Registro desaparece das buscas e do mapa como caso ativo. |
-| **Registro de Evidência** | --- |
+| **Registro de Evidência** | https://drive.google.com/file/d/13nVukjTL4DQNFJ2aKDGFIZYT-lCEEh6R/view?usp=sharing |
 
 
 ---
