@@ -259,7 +259,7 @@ namespace petfinder.Controllers
             ViewBag.Usuarios = new SelectList(_context.Usuarios, "Id", "Email", animal?.UsuarioId);
 
             ViewBag.Tipos = CriarSelect(new[] { "Cachorro", "Gato", "Outros" }, animal?.Tipo.ToString());
-            ViewBag.Portes = CriarSelect(new[] { "Pequeno", "Medio", "Grande" }, animal?.Porte.ToString());
+            ViewBag.Portes = CriarSelect(new[] { "Pequeno", "Médio", "Grande" }, animal?.Porte.ToString());
         }
 
         private List<SelectListItem> CriarSelect(IEnumerable<string> itens, string? selecionado)
