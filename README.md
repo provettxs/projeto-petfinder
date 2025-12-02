@@ -54,7 +54,7 @@ Entre suas funcionalidades, destacam-se o cadastro completo de usuários e pets,
 
 # Código
 
-<li><a href="src/README.md"> Código Fonte</a></li>
+<li><a href="Pet-FinderMVC"> Código Fonte</a></li>
 
 # Apresentação
 
