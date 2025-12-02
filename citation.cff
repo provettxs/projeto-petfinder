@@ -1,29 +1,25 @@
 message: Please cite this software using these metadata.
-title:
+title: Pet Finder
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Moreira Provetti
+    given-names: Enzo
+  - family-names: Domingues Monteiro
+    given-names: Gabriel
+  - family-names: Amélio da Silva
+    given-names: Leandro
+  - family-names: Puerta Ferreira
+    given-names: Lucas
+  - family-names: Cezar Paz Rocha
+    given-names: Paulo
   - name-suffix: Professor
     affiliation: PUC Minas
     family-names: 
     given-names: 
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-keywords:
-  - 
-  - 
+    family-names: Paiva Tizzo
+    given-names: Neil
+  
 repository-code: 
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2025-12-07
