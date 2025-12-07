@@ -4,7 +4,7 @@
 
 ## Título do Projeto
 
-Nome e marca do projeto
+Pet Finder
 
 ## Identidade Visual (Marca, Design)
 
@@ -37,6 +37,14 @@ Inclua aqui o vídeo de APRESENTAÇÃO FINAL do projeto produzido na Etapa 05.
 
 O vídeo, em formato de _pitch_, deve ter no máximo 3 minutos e apresentar, de forma objetiva e envolvente, o problema identificado, sua relevância e a solução desenvolvida. 
 Lembre-se: o objetivo é convencer o público da importância e impacto do seu trabalho.
+
+## Slides da Apresentação
+
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/slide1.png">
+
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/slide2.png">
+
+<img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/slide3.png">
 
 Para isso, segue uma sugestão de estrutura a ser seguida:
 - Comece com uma frase, dado ou situação que prenda a atenção do público.
