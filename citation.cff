@@ -12,12 +12,9 @@ authors:
   - family-names: Cezar Paz Rocha
     given-names: Paulo
   - name-suffix: Professor
-    affiliation: PUC Minas 
-  - name-suffix: Professor
     affiliation: PUC Minas
     family-names: Paiva Tizzo
     given-names: Neil
-  
-repository-code: 
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder
 version: 1.0.0
 date-released: 2025-12-07
