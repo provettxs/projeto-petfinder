@@ -1,19 +1,24 @@
 # Apresentação
 
-## Título do Projeto
+## 🐾 1. Título do Projeto
 
-Pet Finder
+Pet Finder – Plataforma para Localização de Animais Perdidos.
 
 ## Identidade Visual (Marca, Design)
 
-O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do contexto da solução proposta, de forma a manter a temática do problema.
+### Cores.
 
-> **Links Úteis**:
-> - [10 dicas de design para slides](https://rockcontent.com/blog/design-para-slides/)
-> - [7 dicas de design para criar apresentações de PowerPoint incríveis e eficientes](https://www.shutterstock.com/pt/blog/7-dicas-de-design-para-criar-apresentacoes-de-powerpoint-incriveis-e-eficientes)
-> - [Especialista do TED dá 10 dicas para criar slides eficazes e bonitos](https://soap.com.br/blog/especialista-do-ted-da-10-dicas-para-criar-slides-eficazes-e-bonitos)
+primary-color: (#3aa931) (Um tom de verde vibrante/médio).
 
-## Conjunto de Slides (Estrutura)
+primary-dark: (#2e8a27) (Um tom de verde escuro, frequentemente usado para hover ou estados ativos).
+
+light-color: (#f8f9fa) (Um tom de quase branco ou branco muito suave, ideal para fundos ou elementos claros).
+
+dark-color: (#333) (Um tom de cinza muito escuro ou quase preto, frequentemente usado para textos ou fundos escuros).
+
+gray-color: (#6c757d) (Um tom de cinza médio, usado tipicamente para texto secundário, bordas ou elementos neutros).
+
+## Slides da Apresentação
 
 <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2025-2-e2-proj-int-t8-petfinder/blob/main/docs/img/slide1.png">
 
@@ -23,8 +28,10 @@ O grupo deve ter o cuidado em utilizar figuras, imagens, e cores dentro do conte
 
 ## Vídeo de apresentação - Etapa 01
 
-Inclua aqui o vídeo de APRESENTAÇÃO INICIAL do projeto produzido na Etapa 01.
+### Problema e Solução Proposta
+
+https://github.com/user-attachments/assets/1fe83f53-8472-4e18-aa68-01ecfbcc0c05
 
 ## Vídeo de apresentação - Etapa 05
 
-Inclua aqui o vídeo de APRESENTAÇÃO FINAL do projeto produzido na Etapa 05.
+https://github.com/user-attachments/assets/499411d7-661b-497c-af73-6ad0491b780d
