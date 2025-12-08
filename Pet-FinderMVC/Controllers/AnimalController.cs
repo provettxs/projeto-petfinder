@@ -19,6 +19,9 @@ namespace petfinder.Controllers
             _context = context;
         }
 
+        private string? UsuarioLogadoId =>
+       HttpContext.Session.GetString("UsuarioId");
+
         // ================= LISTAGEM =================
         public async Task<IActionResult> Index()
         {
@@ -189,7 +192,17 @@ namespace petfinder.Controllers
                 .Include(a => a.Usuario)
                 .FirstOrDefaultAsync(a => a.Id == id);
 
-            return animal == null ? NotFound() : View(animal);
+            if (animal == null)  
+               return NotFound() ;
+
+            if (UsuarioLogadoId == null)
+                return RedirectToAction("Login", "Usuarios");
+
+            if (animal.UsuarioId.ToString() != UsuarioLogadoId)
+                return Forbid();
+
+
+            return View(animal);
         }
 
         [HttpPost, ActionName("Delete")]
@@ -197,10 +210,19 @@ namespace petfinder.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var animal = await _context.Animais.FindAsync(id);
-            if (animal != null)
-                _context.Animais.Remove(animal);
+            if (animal == null)
+                return NotFound();
 
+            if (UsuarioLogadoId == null)
+                return RedirectToAction("Login", "Usuarios");
+
+            // ❗ Correção: comparar int com string convertida
+            if (animal.UsuarioId.ToString() != UsuarioLogadoId)
+                return RedirectToAction("AcessoNegado", "Home");
+
+            _context.Animais.Remove(animal);
             await _context.SaveChangesAsync();
+
             return RedirectToAction(nameof(Index));
         }
 

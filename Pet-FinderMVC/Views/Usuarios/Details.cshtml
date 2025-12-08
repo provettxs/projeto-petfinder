@@ -31,9 +31,21 @@
             </div>
         </div>
 
-        <div class="profile-buttons">
-            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-primary profile-btn">Editar</a>
-            <a asp-controller="Home" asp-action="Index" class="btn-outline profile-btn">↩ Voltar</a>
+        <div class="profile-buttons d-flex flex-column align-items-center  gap-2" style="max-width: 100%;">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary profile-btn">
+                Editar
+            </a>
+
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary profile-btn">
+                ↩ Voltar
+            </a>
+
+            <a asp-controller="Usuarios" asp-action="Delete" asp-route-id="@Model.Id"
+               class="btn btn-danger profile-btn">
+                Excluir Conta
+            </a>
         </div>
+
+
     </div>
 </div>
